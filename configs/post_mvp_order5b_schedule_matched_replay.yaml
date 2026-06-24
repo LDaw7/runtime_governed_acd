@@ -1,0 +1,20 @@
+order5b_schedule_matched_replay:
+  status: reviewed_exact_matrix_execution_authorized
+  output_dir: results/post_mvp_exposure_neutral_shield/order5b_schedule_matched_replay_matrix
+  base_order5_config: configs/post_mvp_order5_transparent_inference_attacker.yaml
+  plan_config: configs/post_mvp_order5b_schedule_matched_replay_plan.yaml
+  execution_contract:
+    public_arm_before_replay: true
+    no_output_overwrite: true
+    no_tuning_after_public_output: true
+    exact_schedule_consumption_required: true
+    neutral_replay_observation_required: true
+    zero_trace_failures_or_warnings_required: true
+    zero_exposed_step_reconciliation_mismatches_required: true
+    real_actuation: false
+    hardware_execution: false
+  claim_boundary:
+    deterministic_simulation_only: true
+    no_learning_attacker_claim: true
+    no_external_generality_claim: true
+    frozen_paper_claim: false

@@ -1,0 +1,14 @@
+experiment:
+  name: heuristic_ladder
+  output_dir: results/heuristic_ladder
+  seeds: [1, 2, 3]
+  episodes_per_seed: 1
+  max_steps: 60
+  agents: [heuristic_defender]
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_enabled: false
+

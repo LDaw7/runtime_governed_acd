@@ -1,0 +1,26 @@
+pico_witness_dry_run:
+  dry_run: true
+  require_dry_run_votes: true
+  timeout_ms: 1000
+  baudrate: 115200
+  query_command: QUERY
+  id_command: ID?
+  output_dir: results/hil_dry_run/pico_serial_discovery/
+  expected_witnesses:
+    - heartbeat
+    - service_health
+    - action_rate
+    - noisy_witness
+  ports:
+    heartbeat:
+      node_id: pico_heartbeat_01
+      path: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_e66480454f47822e-if00
+    service_health:
+      node_id: pico_service_01
+      path: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_e663589863529a2f-if00
+    action_rate:
+      node_id: pico_action_rate_01
+      path: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_e66480454f4f2931-if00
+    noisy_witness:
+      node_id: pico_noisy_01
+      path: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_7ff3adfa5356610f-if00

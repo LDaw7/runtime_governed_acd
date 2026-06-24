@@ -1,0 +1,43 @@
+output_dir: results/publishable_mvp_evidence_pack/
+project_title: Runtime-Governed Autonomous Cyber Defence under Delay and Local Lifecycle Constraints
+
+evidence_sources:
+  - pico_shadow_witness_integration
+  - pico_shadow_witness_fault_profiles
+  - pico_witness_dry_run_live
+  - pico_shadow_witness_integration_live
+  - hil_readiness_gate
+  - hil_approval_check
+  - guarded_noop
+  - local_sandbox_marker_default
+  - local_sandbox_marker_fixture
+  - local_dummy_process_default
+  - local_dummy_process_fixture
+  - lifecycle_timing
+  - pi_lifecycle_timing
+  - lifecycle_timing_comparison
+  - primary_results_synthesis
+  - shield_component_ablation
+  - v5a_activation_stress_test
+  - digital_twin_calibration_scaffold
+  - pi_local_parity_suite
+
+claim_boundaries:
+  - no real HIL actuation evidence
+  - no production IDS evidence
+  - no OT deployment evidence
+  - no Pico quorum control evidence
+  - no human-subject evidence
+  - live Pico evidence is dry-run/shadow-only
+  - Pi parity execution is blocked/default only
+  - Pi lifecycle-ordering evidence is blocked/default parity only
+  - digital-twin calibration incomplete despite Pi blocked/default lifecycle-ordering evidence
+
+required_absent_files:
+  - docs/HIL_REAL_ACTUATION_APPROVAL.md
+
+required_safety_invariants:
+  - real_actuation_true_count == 0
+  - readiness verdict == READY_FOR_DRY_RUN_ONLY
+  - approval status == missing
+  - calibration complete == false

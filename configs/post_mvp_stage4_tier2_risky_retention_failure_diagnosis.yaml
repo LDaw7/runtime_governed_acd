@@ -1,0 +1,37 @@
+stage4_tier2_risky_retention_failure_diagnosis:
+  status: read_only_derived_analysis_complete
+  execution_allowed_now: true
+  direct_runner_config: false
+  creates_runner_configs: false
+  source_result_dir: results/post_mvp_exposure_neutral_shield/stage4_cross_cell_generality_matrix
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_tier2_risky_retention_failure_diagnosis
+  focus_cell:
+    environment: degraded_tier2
+    agent: risky_autonomous_stub
+  variants:
+    candidate: candidate_low_low_tier_a_anchor
+    guard: stage4_coverage_continuity_guard
+  purpose:
+    - Diagnose why the Stage 4 guard failed attack-success retention in the degraded_tier2/risky_autonomous_stub cross-cell matrix.
+    - Use existing Stage 4 cross-cell logs and metrics only.
+    - Identify whether the failure is consistent with guard refreshes spending containment budget before later block proposals.
+  required_outputs:
+    - paired_seed_outcomes.csv
+    - seed_trace_features.csv
+    - guard_redirect_context.csv
+    - outcome_group_summary.csv
+    - mechanism_signal_table.csv
+    - retention_failure_diagnosis_summary.md
+    - retention_failure_diagnosis_summary.json
+    - retention_failure_claim_boundary.md
+  claim_boundary:
+    post_mvp_derived_analysis_only: true
+    reads_existing_outputs_only: true
+    new_simulation_run: false
+    ppo_retraining: false
+    hardware_execution: false
+    frozen_paper_claim: false
+    exposure_neutrality_claim: false
+    cross_cell_generality_claim: false
+    universal_guard_superiority_claim: false
+    causal_proof_claim: false

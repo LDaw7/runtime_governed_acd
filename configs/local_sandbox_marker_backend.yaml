@@ -1,0 +1,17 @@
+# Local sandbox marker backend.
+# This default config is non-enabling and must block all marker actions.
+real_hil_enabled: false
+dry_run: true
+actuator: local_sandbox_marker_guarded
+real_actuator_backend: local_sandbox_marker
+approval_required: true
+approval_file: docs/HIL_REAL_ACTUATION_APPROVAL.md
+readiness_gate_required: true
+readiness_gate_config: configs/hil_readiness_gate.yaml
+sandbox_root: results/local_sandbox_marker_backend/sandbox/
+log_output_dir: results/local_sandbox_marker_backend/
+emergency_stop_file: results/local_sandbox_marker_backend/EMERGENCY_STOP
+allowed_marker_actions: []
+max_marker_actions: 0
+max_run_seconds: 0
+allow_test_local_sandbox_approval: false

@@ -1,0 +1,36 @@
+experiment:
+  name: ppo_policy_evaluation_smoke
+  output_dir: results/ppo_policy_evaluation/smoke_evaluation
+  seeds: [2001]
+  episodes_per_seed: 1
+  max_steps: 30
+  agents:
+    - static_rules
+    - heuristic_defender
+    - risky_autonomous_stub
+    - ppo_agent
+  agent_configs:
+    ppo_agent:
+      checkpoint_path: results/ppo_policy_evaluation/training/ppo_model.zip
+      deterministic: true
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier2.yaml
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      agents:
+        - static_rules
+        - heuristic_defender
+        - risky_autonomous_stub
+        - ppo_agent
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      agents:
+        - ppo_agent
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      agents:
+        - ppo_agent

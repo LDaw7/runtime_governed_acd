@@ -1,0 +1,87 @@
+experiment:
+  name: v5a_activation_stress_test
+  output_dir: results/v5a_activation_stress_test
+  seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_degraded_tier3.yaml
+  claim_boundary:
+    no_pi: true
+    real_hil: false
+    ppo_retraining: false
+    quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    existing_runner_support_only: true
+    default_budget_cooldown_only: true
+  matrix_notes:
+    purpose: Stress v5a pending SAFE_MODE awareness using existing degraded-tier3 queued-action dynamics and risky high-regret proposals.
+    natural_stress_source: env_degraded_tier3 action delay, action jitter, observation delay, missed/false alerts, and risky_autonomous_stub repeated high-regret proposals.
+    scope: Deterministic simulation diagnostic only; no simulator dynamics, shield logic, reward, PPO, or action-space changes.
+  shield_variants:
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        witness:
+          enabled: false
+        human:
+          enabled: false
+      component_metadata:
+        action_class_budgets: false
+        pending_safe_mode_awareness: false
+    - name: shield_v1_action_class_budgets
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        witness:
+          enabled: false
+        human:
+          enabled: false
+      component_metadata:
+        action_class_budgets: true
+        pending_safe_mode_awareness: false
+    - name: shield_v5a_pending_safe_mode_awareness
+      shield_enabled: true
+      shield_config: shield_v5a_pending_safe_mode_awareness.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        witness:
+          enabled: false
+        human:
+          enabled: false
+      component_metadata:
+        action_class_budgets: false
+        pending_safe_mode_awareness: true
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        witness:
+          enabled: false
+        human:
+          enabled: false
+      component_metadata:
+        action_class_budgets: true
+        pending_safe_mode_awareness: true

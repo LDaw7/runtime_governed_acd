@@ -1,0 +1,16 @@
+hil_dry_run:
+  dry_run: true
+  allow_real_actuation: false
+  allowed_targets:
+    - lab_service
+    - lab_namespace
+    - synthetic_source
+  output_dir: results/hil_dry_run/
+  simulated_latency:
+    command_receive_ms: 5
+    would_execute_ms: 25
+    completion_ms: 60
+  safety:
+    reject_public_targets: true
+    require_dry_run: true
+    require_local_target: true

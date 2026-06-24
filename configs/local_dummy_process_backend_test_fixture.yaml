@@ -1,0 +1,27 @@
+# Test fixture only. This is not real-HIL approval and must not be treated as
+# deployment evidence.
+dummy_process_enabled: true
+real_hil_enabled: false
+dry_run: false
+backend: local_dummy_process_sandbox
+approval_required: false
+approval_file: null
+readiness_gate_required: false
+readiness_gate_config: configs/hil_readiness_gate.yaml
+sandbox_root: results/local_dummy_process_backend_test_fixture/sandbox/
+log_output_dir: results/local_dummy_process_backend_test_fixture/
+emergency_stop_file: results/local_dummy_process_backend_test_fixture/EMERGENCY_STOP
+allowed_dummy_actions:
+  - DUMMY_START
+  - DUMMY_VERIFY_RUNNING
+  - DUMMY_STOP
+  - DUMMY_RESTART
+  - DUMMY_VERIFY_STOPPED
+  - DUMMY_FORCE_CLEANUP
+allowed_executable: python
+dummy_script: scripts/dummy_sandbox_process.py
+max_process_count: 1
+max_runtime_seconds: 10
+operation_timeout_seconds: 3
+allow_test_local_dummy_approval: true
+real_actuation: false

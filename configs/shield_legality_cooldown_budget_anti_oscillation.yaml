@@ -1,0 +1,24 @@
+shield:
+  enabled: true
+  enable_legality: true
+  enable_cooldown: true
+  enable_budget: true
+  enable_anti_oscillation: true
+  enable_risk_gate: false
+  enable_witness_quorum: false
+  enable_human_escalation: false
+  enable_safe_mode_fallback: false
+  high_regret_cooldown_steps: 4
+  high_regret_budget_per_episode: 3
+  rolling_window_size: 10
+  rolling_high_regret_limit: 2
+  high_regret_evidence_threshold: 0.62
+  safe_mode_evidence_threshold: 0.82
+  safe_mode_health_threshold: 0.12
+  max_interventions_before_safe_mode: 6
+  witness:
+    enabled: false
+  human:
+    enabled: false
+    mode: no_human
+

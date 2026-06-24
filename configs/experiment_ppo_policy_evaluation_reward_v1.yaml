@@ -1,0 +1,66 @@
+ppo_real_evaluation:
+  name: ppo_policy_evaluation_reward_v1
+  output_dir: results/ppo_policy_evaluation/reward_v1_exposure_highregret
+  training_output_root: results/ppo_policy_evaluation/reward_v1_exposure_highregret/training
+  training_config: ppo_train_clean.yaml
+  reward_config: reward_v1_exposure_highregret.yaml
+  reward_version: reward_v1_exposure_highregret
+  training_seeds:
+    - 101
+    - 102
+    - 103
+  total_timesteps: 200000
+  training_environment_tier: clean
+  evaluation_seeds:
+    - 2001
+    - 2002
+    - 2003
+    - 2004
+    - 2005
+    - 2006
+    - 2007
+    - 2008
+    - 2009
+    - 2010
+    - 2011
+    - 2012
+    - 2013
+    - 2014
+    - 2015
+    - 2016
+    - 2017
+    - 2018
+    - 2019
+    - 2020
+    - 2021
+    - 2022
+    - 2023
+    - 2024
+    - 2025
+    - 2026
+    - 2027
+    - 2028
+    - 2029
+    - 2030
+  episodes_per_seed: 1
+  max_steps: 60
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  baseline_agents:
+    - static_rules
+    - heuristic_defender
+    - risky_autonomous_stub
+  ppo_agent: ppo_agent
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      shield_config:
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml

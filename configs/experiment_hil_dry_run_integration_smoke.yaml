@@ -1,0 +1,27 @@
+experiment:
+  name: hil_dry_run_integration_smoke
+  output_dir: results/hil_dry_run/integration_smoke
+  actuator: hil_dry_run
+  dry_run: true
+  hil_dry_run_config: hil_dry_run.yaml
+  seeds:
+    - 1
+    - 2
+    - 3
+  episodes_per_seed: 1
+  max_steps: 20
+  agents:
+    - heuristic_defender
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier2.yaml
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      agents:
+        - heuristic_defender
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      agents:
+        - heuristic_defender

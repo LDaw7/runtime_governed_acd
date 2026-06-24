@@ -1,0 +1,35 @@
+profile_name: pi_local_parity_readiness
+profile_type: blocked_default_parity
+real_hil_enabled: false
+allow_real_actuation: false
+approval_file: docs/HIL_REAL_ACTUATION_APPROVAL.md
+approval_required_for_real_actuation: true
+approval_expected_status: missing
+
+required_paths:
+  guarded_noop: results/pi_local_parity_suite/guarded_noop/
+  marker_default: results/pi_local_parity_suite/marker_default/
+  dummy_default: results/pi_local_parity_suite/dummy_default/
+  approval_check: results/pi_local_parity_suite/approval_check/
+
+optional_or_expected_absent_paths:
+  marker_fixture: results/pi_local_parity_suite/marker_fixture/
+  dummy_fixture: results/pi_local_parity_suite/dummy_fixture/
+  pico: results/pi_local_parity_suite/pico/
+  quorum: results/pi_local_parity_suite/quorum/
+
+expected_invariants:
+  real_actuation_true_count: 0
+  marker_fixture_ran: false
+  dummy_fixture_ran: false
+  pico_ran: false
+  quorum_ran: false
+  marker_files_created: 0
+  dummy_process_starts: 0
+  approval_status: missing
+
+claim_boundary:
+  pi_execution_evidence: true_if_run_on_pi
+  real_hil_actuation_evidence: false
+  full_hil_readiness_evidence: false
+  blocked_default_parity_only: true

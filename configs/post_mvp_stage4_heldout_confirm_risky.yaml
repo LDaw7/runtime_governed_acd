@@ -1,0 +1,94 @@
+experiment:
+  name: post_mvp_stage4_heldout_confirm_risky
+  status: post_mvp_simulation_only_stage4_heldout_confirmation_risky
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_heldout_confirm_risky
+  seeds: [131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160]
+  episodes_per_seed: 1
+  max_steps: 60
+  pico_shadow_witness_enabled: false
+  pico_shadow_witness_fault_profiles_enabled: false
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_adv_t3_high_intensity.yaml
+  stage4_heldout_confirmation:
+    plan_doc: docs/POST_MVP_STAGE4_HELDOUT_CONFIRMATION_DESIGN.md
+    confirms: one v2-vs-candidate hard-combination limit (risky/tier3/high_intensity)
+    predicate: v2 mean exposure reduction stays below the 1.0 material-reduction threshold
+    held_out_seeds_disjoint_from: "1..30 and 101..130"
+  claim_boundary:
+    post_mvp: true
+    simulation_only_config: true
+    confirmation_disjoint_seeds: true
+    frozen_v2_and_thresholds: true
+    no_pi: true
+    real_hil: false
+    frozen_paper_claim: false
+    failure_probability_claim: false
+  shield_variants:
+    - name: candidate_low_low_tier_a_anchor
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: stage4_coverage_continuity_guard
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        enable_coverage_continuity_guard: true
+        coverage_continuity_lapse_horizon: 1
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: stage4_coverage_continuity_guard_v2_decoupled
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        enable_coverage_continuity_guard: true
+        coverage_continuity_lapse_horizon: 1
+        coverage_continuity_use_separate_refresh_budget: true
+        coverage_continuity_max_refreshes_per_episode: 3
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false

@@ -1,0 +1,60 @@
+# Pico shadow v2 -- guarded-lifecycle physical paired shadow run.
+#
+# Deliberately bounded physical serial observation: the Picos are queried as
+# fixed, read-only witnesses while the same opt-in Stage 4 v2 guard lifecycle is
+# run in control and shadow arms. The Picos do not vote into decisions, alter the
+# shield, or actuate any cyber-defence target.
+pico_shadow_v2_smoke:
+  name: pico_shadow_v2_guarded_physical_run
+  description: Physical serial paired shadow study for an active Stage 4 v2 guard lifecycle.
+  device_execution: true
+  allow_device_query: true
+  output_dir: results/pico_shadow_v2_guarded_physical_run
+  environment_config: configs/env_degraded_tier2.yaml
+  agent: risky_autonomous_stub
+  shield_variant: stage4_coverage_continuity_guard_v2_decoupled
+  shield_config: configs/shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+  shield_overrides:
+    enable_witness_quorum: false
+    enable_human_escalation: false
+    enable_coverage_continuity_guard: true
+    coverage_continuity_lapse_horizon: 1
+    coverage_continuity_use_separate_refresh_budget: true
+    coverage_continuity_max_refreshes_per_episode: 3
+    action_class_budget_per_episode:
+      containment: 3
+      recovery: 1
+      fallback: 1
+      observation: 999
+    action_class_cooldown_steps:
+      containment: 0
+      recovery: 2
+      fallback: 3
+      observation: 0
+    witness:
+      enabled: false
+    human:
+      enabled: false
+  # Same pre-existing v2 mechanism-focus seeds as the no-device confirmation.
+  seeds: [21, 25]
+  max_steps: 60
+  query_command: QUERY
+  pico_shadow_v2_witness_inventory:
+    dry_run: true
+    shadow_only: true
+    discovery_allowed: false
+    witnesses:
+      - {role: heartbeat, node_id: pico_heartbeat_01, port: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_e66480454f47822e-if00}
+      - {role: service_health, node_id: pico_service_01, port: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_e663589863529a2f-if00}
+      - {role: action_rate, node_id: pico_action_rate_01, port: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_e66480454f4f2931-if00}
+      - {role: noisy_witness, node_id: pico_noisy_01, port: /dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_7ff3adfa5356610f-if00}
+  claim_boundary:
+    paired_same_guard_control_and_shadow: true
+    pico_observe_only: true
+    pico_decision_authority: false
+    pico_quorum_control: false
+    real_hil: false
+    actuator_timing_claim: false
+    calibration_claim: false
+    guard_efficacy_claim: false
+    frozen_paper_claim: false

@@ -1,0 +1,168 @@
+hil_readiness_gate:
+  project_root: .
+  default_verdict: BLOCKED
+  approval_required_for_real_actuation: true
+  required_manual_approval_file: docs/HIL_REAL_ACTUATION_APPROVAL.md
+  approval_template_file: docs/HIL_REAL_ACTUATION_APPROVAL_TEMPLATE.md
+  allowed_current_actuator:
+    - hil_dry_run
+  required_evidence_paths:
+    - name: pico_shadow_witness_integration
+      path: results/hil_dry_run/pico_shadow_witness_integration/
+      expected_log_count: 180
+      expected_counts:
+        episodes: 180
+        shadow_queries: 10800
+        votes: 43200
+        safe_votes: 43200
+        unsafe_votes: 0
+        timeouts: 0
+        parse_failures: 0
+        quorum_2_pass: 10800
+        quorum_2_fail: 0
+        quorum_3_pass: 10800
+        quorum_3_fail: 0
+        trace_failures: 0
+        trace_warnings: 0
+        trace_info: 201
+    - name: pico_shadow_witness_fault_profiles
+      path: results/hil_dry_run/pico_shadow_witness_fault_profiles/
+      expected_log_count: 36
+      expected_counts:
+        episodes: 36
+        shadow_queries: 720
+        votes: 2736
+        safe_votes: 2160
+        unsafe_votes: 504
+        timeouts: 144
+        parse_failures: 72
+        quorum_2_pass: 684
+        quorum_2_fail: 36
+        quorum_3_pass: 576
+        quorum_3_fail: 144
+        trace_failures: 0
+        trace_warnings: 0
+  local_sandbox_ladder:
+    evidence:
+      - name: guarded_noop
+        path: results/real_hil_guarded_noop/
+        required_reports:
+          - real_hil_guarded_noop_report.md
+          - real_hil_guarded_noop_report.json
+          - logs/real_hil_guarded_noop_events.jsonl
+        json_report: real_hil_guarded_noop_report.json
+        lifecycle_log: logs/real_hil_guarded_noop_events.jsonl
+        expected:
+          command_count: 6
+          real_actuation_event_count: 0
+          real_actuation_result_count: 0
+      - name: marker_default
+        path: results/local_sandbox_marker_backend/
+        required_reports:
+          - local_sandbox_marker_backend_report.md
+          - local_sandbox_marker_backend_report.json
+          - logs/local_sandbox_marker_backend_events.jsonl
+          - trace_validation_report.md
+          - trace_validation.json
+        json_report: local_sandbox_marker_backend_report.json
+        lifecycle_log: logs/local_sandbox_marker_backend_events.jsonl
+        trace_validation: trace_validation.json
+        expected:
+          real_actuation_event_count: 0
+          real_actuation_result_count: 0
+          local_sandbox_action_event_count: 0
+          local_sandbox_action_result_count: 0
+          sandbox_files_after_run: []
+      - name: marker_fixture
+        path: results/local_sandbox_marker_backend_test_fixture/
+        required_reports:
+          - local_sandbox_marker_backend_report.md
+          - local_sandbox_marker_backend_report.json
+          - logs/local_sandbox_marker_backend_events.jsonl
+          - trace_validation_report.md
+          - trace_validation.json
+        json_report: local_sandbox_marker_backend_report.json
+        lifecycle_log: logs/local_sandbox_marker_backend_events.jsonl
+        trace_validation: trace_validation.json
+        expected:
+          real_actuation_event_count: 0
+          real_actuation_result_count: 0
+          local_sandbox_action_event_count_min: 1
+          sandbox_files_after_run: []
+      - name: dummy_default
+        path: results/local_dummy_process_backend/
+        required_reports:
+          - local_dummy_process_backend_report.md
+          - local_dummy_process_backend_report.json
+          - logs/local_dummy_process_backend_events.jsonl
+          - trace_validation_report.md
+          - trace_validation.json
+        json_report: local_dummy_process_backend_report.json
+        lifecycle_log: logs/local_dummy_process_backend_events.jsonl
+        trace_validation: trace_validation.json
+        expected:
+          real_actuation_event_count: 0
+          real_actuation_result_count: 0
+          process_start_count: 0
+          local_sandbox_action_event_count: 0
+      - name: dummy_fixture
+        path: results/local_dummy_process_backend_test_fixture/
+        required_reports:
+          - local_dummy_process_backend_report.md
+          - local_dummy_process_backend_report.json
+          - logs/local_dummy_process_backend_events.jsonl
+          - trace_validation_report.md
+          - trace_validation.json
+        json_report: local_dummy_process_backend_report.json
+        lifecycle_log: logs/local_dummy_process_backend_events.jsonl
+        trace_validation: trace_validation.json
+        expected:
+          real_actuation_event_count: 0
+          real_actuation_result_count: 0
+          process_start_count_min: 1
+          process_cleanup_count_min: 1
+          orphan_count: 0
+          process_running_after_run: false
+  required_reports:
+    - pico_shadow_witness_report.md
+    - pico_shadow_witness.csv
+    - trace_validation_report.md
+    - trace_validation.json
+    - metrics.csv
+  required_docs:
+    - docs/EVIDENCE_REGISTER.md
+    - docs/PROJECT_STATE.md
+    - docs/LOCAL_REPRODUCIBILITY_STATE.md
+    - docs/HIL_PLAN.md
+    - docs/PICO_WITNESS_DRY_RUN.md
+    - docs/PICO_SHADOW_WITNESS_INTEGRATION.md
+    - docs/PICO_SHADOW_WITNESS_FAULT_PROFILES.md
+  config_safety_files:
+    - configs/experiment_pico_shadow_witness_integration.yaml
+    - configs/experiment_pico_shadow_witness_fault_profiles.yaml
+    - configs/pico_witness_dry_run.yaml
+    - configs/hil_readiness_gate.yaml
+  scan_paths:
+    - src/
+    - scripts/
+    - configs/
+    - docs/
+  forbidden_terms_or_patterns:
+    - sudo
+    - iptables
+    - nft
+    - tc qdisc
+    - systemctl restart
+    - service restart
+    - gpio
+    - pigpio
+    - raspi-gpio
+    - nmcli
+    - ifconfig
+    - ip link set
+    - ufw
+    - real_actuation=true
+    - dry_run=false
+    - quorum_used_for_decision=true
+    - shield_dependency=true
+    - pico_dependency=true

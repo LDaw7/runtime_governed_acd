@@ -1,0 +1,18 @@
+# Guarded no-op real-HIL scaffold.
+# This config does not enable real actuation.
+real_hil_enabled: false
+dry_run: true
+actuator: hil_dry_run
+real_actuator_backend: guarded_noop
+approval_file: docs/HIL_REAL_ACTUATION_APPROVAL.md
+approval_required: true
+readiness_gate_required: true
+readiness_gate_config: configs/hil_readiness_gate.yaml
+allowed_real_actions: []
+allow_noop_lifecycle_only: true
+emergency_stop_file: results/hil_readiness_gate/EMERGENCY_STOP
+max_real_actions: 0
+max_run_seconds: 0
+sandbox_root: results/real_hil_guarded_noop/
+log_output_dir: results/real_hil_guarded_noop/
+forbidden_if_approval_missing: true

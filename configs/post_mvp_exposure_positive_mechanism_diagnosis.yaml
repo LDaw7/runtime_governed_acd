@@ -1,0 +1,40 @@
+analysis:
+  name: post_mvp_exposure_positive_mechanism_diagnosis
+  status: derived_analysis_only
+  result_dir: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix
+  output_dir: results/post_mvp_exposure_neutral_shield/stage2_exposure_positive_mechanism_diagnosis
+  metrics_csv: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix/metrics.csv
+  logs_dir: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix/logs
+  stage2_summary: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix/stage2_confirmation_matrix_summary.json
+  focus_cells:
+    - environment: degraded_tier2
+      agent: heuristic_defender
+      reason: primary_candidate_exposure_positive
+    - environment: degraded_tier3
+      agent: risky_autonomous_stub
+      reason: primary_candidate_exposure_positive
+  comparator_variant: v0_low_low_comparator
+  primary_variant: candidate_low_low_tier_a_anchor
+  diagnostic_variants:
+    - v0_low_low_comparator
+    - v1_low_low_anchor
+    - candidate_low_low_tier_a_anchor
+    - candidate_low_low_cooldown_mid
+    - candidate_low_low_containment_relief
+    - candidate_low_low_recovery_relief
+  claim_boundary:
+    post_mvp: true
+    derived_from_existing_stage2_outputs: true
+    new_simulation_run: false
+    no_pi: true
+    real_hil: false
+    fixture_implementation: false
+    ppo_retraining: false
+    quorum: false
+    pico_execution: false
+    pico_shadow_witness: false
+    pico_quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    new_superiority_claim: false

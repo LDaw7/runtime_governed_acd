@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runtime-governed-acd"
+version = "0.1.0"
+description = "Runtime-governed autonomous cyber-defence research framework."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+rl = [
+  "stable-baselines3>=2.3",
+  "gymnasium>=0.29",
+]
+
+[project.scripts]
+rgacd-run = "rgacd.experiments.runner:main"
+rgacd-analyse = "rgacd.analysis.summarize:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q -p no:cacheprovider"

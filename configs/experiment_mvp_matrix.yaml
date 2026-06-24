@@ -1,0 +1,19 @@
+experiment:
+  name: mvp_matrix
+  output_dir: results/mvp_matrix
+  seeds: [1, 2, 3]
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - no_defence
+    - static_rules
+    - heuristic_defender
+    - risky_autonomous_stub
+    - shielded_risky_autonomous_stub
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_config: shield_default.yaml
+  shield_enabled: false

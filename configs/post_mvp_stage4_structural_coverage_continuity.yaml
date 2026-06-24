@@ -1,0 +1,161 @@
+stage4_structural_coverage_continuity_design:
+  name: post_mvp_stage4_structural_coverage_continuity
+  status: design_complete_guard_implemented_default_off
+  verdict: strict_pass_bounded_phase4_confirmation_next
+  hostile_review_status: acceptable_design_with_m1_m2_closed_not_execution_authority
+  implementation_note: >
+    Guard implemented default-off in src/rgacd/shield/shield.py
+    (enable_coverage_continuity_guard, default false) and exercised by
+    configs/shield_stage4_coverage_continuity_guard.yaml after the
+    implementation-design review
+    (docs/POST_MVP_STAGE4_IMPLEMENTATION_DESIGN_REVIEW.md). This config remains the
+    historical design record; no existing/frozen shield variant enables the guard,
+    and the deterministic comparator matrix has been run and hostile-reviewed
+    under results/post_mvp_exposure_neutral_shield/stage4_coverage_continuity_matrix.
+    This historical design config is not a runner config; Phase 4 confirmation
+    remains separately gated.
+  direct_runner_config: false
+  execution_allowed_now: false
+  implementation_allowed_now: true
+  reads_existing_outputs_only: true
+  modifies_inputs: false
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_structural_coverage_design
+  design_doc: docs/POST_MVP_STAGE4_STRUCTURAL_COVERAGE_CONTINUITY_DESIGN.md
+  metric_semantics_note: docs/POST_MVP_STAGE4_METRIC_SEMANTICS_NOTE.md
+  feasibility_diagnostic_doc: docs/POST_MVP_STAGE4_FEASIBILITY_DIAGNOSTIC.md
+  feasibility_diagnostic_config: configs/post_mvp_stage4_feasibility_diagnostic.yaml
+  feasibility_diagnostic_outputs: results/post_mvp_exposure_neutral_shield/stage4_feasibility_diagnostic
+  feasibility_diagnostic_verdict: coverage_continuity_hypothesis_survives_feasibility_gate
+  matrix_run_doc: docs/POST_MVP_STAGE4_OUTPUT_REVIEW.md
+  matrix_run_outputs: results/post_mvp_exposure_neutral_shield/stage4_coverage_continuity_matrix
+  matrix_run_verdict: strict_pass
+  phase4_confirmation_plan: docs/POST_MVP_STAGE4_PHASE4_CONFIRMATION_PLAN.md
+  present_tense_guard_tests:
+    - tests/test_post_mvp_stage4_structural_coverage_continuity_design.py
+    - tests/test_post_mvp_stage4_feasibility_diagnostic.py
+  machine_readable_boundary_note: markdown_keeps_full_human_boundary_yaml_uses_external_actuation_path_for_scanner_safety
+  evidence_basis:
+    stage3_postmortem_doc: docs/POST_MVP_STAGE3_MECHANISM_POSTMORTEM.md
+    stage3_postmortem_outputs: results/post_mvp_exposure_neutral_shield/stage3_mechanism_postmortem
+    stage3_results_doc: docs/POST_MVP_STAGE3_MICRO_PERTURBATION_RESULTS.md
+    stage3_matrix_outputs: results/post_mvp_exposure_neutral_shield/stage3_micro_perturbation_matrix
+  mechanism_hypothesis: >
+    Existing Stage 3 evidence indicates that exposure is containment-coverage
+    bound. A future structural variant should redirect non-rate-block proposals
+    at exposed or lapse-risk steps toward rate-limit or temporary-block refresh
+    when existing budget and cooldown rules permit, rather than spending budget
+    on recovery/fallback actions that do not cover the exposure predicate.
+  feasibility_diagnostic_key_findings:
+    analysed_existing_stage3_logs: 480
+    exposed_step_reconciliation_mismatches: 0
+    candidate_anchor_cells_passing: 2
+    degraded_tier2_heuristic_defender:
+      exposed_steps: 448
+      redirectable_affordable_exposed_steps: 125
+      redirectable_affordable_fraction_of_exposed: 0.279018
+      already_rate_block_executed_steps: 190
+      lockout_bound_exposed_steps: 210
+    degraded_tier3_risky_autonomous_stub:
+      exposed_steps: 282
+      redirectable_affordable_exposed_steps: 34
+      redirectable_affordable_fraction_of_exposed: 0.120567
+      already_rate_block_executed_steps: 149
+      lockout_bound_exposed_steps: 167
+  exposure_predicate:
+    source: src/rgacd/analysis/metrics.py
+    expression: attack_active AND NOT source_blocked AND current_rate_limit <= 0 AND NOT safe_mode_active
+    metric_must_remain_unchanged: true
+  focus_cells:
+    - environment: degraded_tier2
+      agent: heuristic_defender
+    - environment: degraded_tier3
+      agent: risky_autonomous_stub
+  tentative_future_comparator_set:
+    - v0_low_low_comparator
+    - v1_low_low_anchor
+    - candidate_low_low_tier_a_anchor
+    - stage4_coverage_continuity_guard
+  proposed_future_variant:
+    name: stage4_coverage_continuity_guard
+    implementation_status: implemented_default_off_matrix_strict_pass
+    allowed_only_after_separate_review:
+      - redirect_non_rate_block_proposals_at_exposed_or_lapse_risk_steps_when_budget_and_cooldown_permit
+      - preserve_current_behavior_when_already_rate_block_or_lockout_bound
+      - avoid_redundant_safe_mode_overlap_as_primary_mechanism
+      - emit_auditable_coverage_continuity_reason_codes
+    forbidden:
+      - simulator_dynamics_change
+      - reward_change
+      - action_space_change
+      - ppo_retraining
+      - hardware_or_hil_path
+      - approval_file
+      - fixture_path
+      - metric_change
+  expected_future_trace_signatures:
+    - fewer_exposed_attack_active_steps
+    - fewer_rate_limit_or_block_coverage_lapses
+    - containment_refresh_before_or_at_lapse
+    - fewer_redirectable_non_rate_block_proposals_at_exposed_steps
+    - no_redundant_safe_mode_overlap_as_primary_improvement
+    - no_delayed_high_regret_lifecycle_regression
+    - exposed_step_counts_reconcile_to_frozen_exposure_duration
+  required_future_outputs_if_separately_implemented:
+    - config_diff_audit
+    - unchanged_simulator_reward_action_space_audit
+    - trace_validation_report
+    - exposure_coverage_decomposition
+    - coverage_lapse_table
+    - coverage_refresh_timing_table
+    - reason_code_summary
+    - redundant_safe_mode_overlap_table
+    - seed_paired_attack_success_exposure_table
+    - delayed_high_regret_lifecycle_check
+    - pass_fail_report
+    - claim_boundary_report
+    - manifest
+  required_tests_before_implementation:
+    - design_config_is_not_runner_compatible
+    - no_stage4_result_directory_before_authorized_execution
+    - no_simulator_dynamics_change
+    - no_reward_change
+    - no_action_space_change
+    - no_ppo_retraining_path
+    - no_pi_pico_hil_approval_or_fixture_path
+    - no_hardware_ssh_scp_or_external_actuation_path
+    - no_positive_real_actuation_marker
+    - future_reason_codes_are_auditable_if_behavior_changes
+    - exposed_steps_reconcile_to_frozen_metric
+    - feasibility_diagnostic_remains_log_only_and_reconciled
+    - reports_preserve_claim_boundary
+  stop_conditions:
+    - would_require_metric_change
+    - would_require_simulator_reward_or_action_space_change
+    - would_require_ppo_retraining
+    - would_require_hardware_or_hil
+    - would_require_pi_or_pico_execution
+    - would_require_approval_file_or_fixture
+    - trace_level_coverage_continuity_cannot_be_audited
+    - wording_implies_superiority_real_hil_completed_calibration_or_production_claim
+  claim_boundary:
+    post_mvp: true
+    design_only: false
+    new_experiment: true
+    new_simulation_run: true
+    implementation_added: true
+    runner_config: false
+    no_pi: true
+    no_ssh_scp: true
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    ppo_retraining: false
+    maxrl_jetson_implementation: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    source_level_shield_behavior_changed: false
+    action_space_changed: false
+    completed_calibration_claim: false
+    new_superiority_claim: false
+    phase4_confirmation_required_before_extension_claim: true
+    frozen_paper_claim: false

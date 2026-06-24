@@ -1,0 +1,84 @@
+stage4_phase4_confirmation_plan:
+  name: post_mvp_stage4_phase4_confirmation_plan
+  status: confirmation_matrix_complete_strict_within_tested_cells
+  execution_allowed_now: true
+  direct_runner_config: false
+  creates_runner_configs_now: true
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_phase4_confirmation_design
+  plan_doc: docs/POST_MVP_STAGE4_PHASE4_CONFIRMATION_PLAN.md
+  prior_stage4_output_review: docs/POST_MVP_STAGE4_OUTPUT_REVIEW.md
+  prior_stage4_results: results/post_mvp_exposure_neutral_shield/stage4_coverage_continuity_matrix
+  runner_configs:
+    - configs/post_mvp_stage4_phase4_confirmation_tier2_heuristic_defender.yaml
+    - configs/post_mvp_stage4_phase4_confirmation_tier3_risky_autonomous_stub.yaml
+  confirmation_results: results/post_mvp_exposure_neutral_shield/stage4_phase4_confirmation_matrix
+  confirmation_analysis: results/post_mvp_exposure_neutral_shield/stage4_phase4_confirmation_matrix/analysis
+  output_review: docs/POST_MVP_STAGE4_PHASE4_OUTPUT_REVIEW.md
+  proposed_confirmation:
+    simulation_only: true
+    cells:
+      - environment: degraded_tier2
+        agent: heuristic_defender
+      - environment: degraded_tier3
+        agent: risky_autonomous_stub
+    variants:
+      - v0_low_low_comparator
+      - v1_low_low_anchor
+      - candidate_low_low_tier_a_anchor
+      - stage4_coverage_continuity_guard
+    proposed_seeds_per_cell_variant: 100
+    proposed_total_episodes: 800
+    seed_policy:
+      deterministic_seed_set: "1-100"
+      phase3_overlap_seed_set: "1-30"
+      held_out_confirmation_seed_set: "31-100"
+      held_out_subset_report_required: true
+      interpretation: deterministic_scenario_instances_not_random_population_samples
+  pass_criteria:
+    exposed_step_reconciliation_mismatches: 0
+    tier2_min_exposure_reduction_steps: 2.0
+    tier3_min_exposure_reduction_steps: 1.0
+    exposure_seed_consistency_min_lower_or_equal_count_per_cell: 60
+    exposure_seed_consistency_denominator_per_cell: 100
+    attack_success_retention_tolerance_vs_candidate_delta: 0.05
+    delayed_high_regret_max_regression_steps: 0.5
+    require_rate_limit_coverage_mechanism_check: true
+    require_held_out_subset_summary: true
+  uncertainty_reporting:
+    primary_summaries:
+      - mean_delta
+      - median_delta
+      - standard_deviation
+      - paired_seed_win_loss_tie
+      - held_out_subset_summary
+    bootstrap_interval_kind: descriptive_dispersion_interval
+    bootstrap_interval_inferential: false
+    confidence_interval_claim: false
+    statistical_significance_claim: false
+    p_value_claim: false
+    population_inference_claim: false
+  interpretation_boundary:
+    confirms_stability_within_tested_cells_only: true
+    confirms_cross_cell_generality: false
+    requires_separate_generality_branch_for_more_cells_agents_tiers: true
+  claim_boundary:
+    post_mvp: true
+    planning_only: false
+    new_run_now: true
+    runner_config_now: true
+    hardware_execution: false
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    ppo_retraining: false
+    maxrl_jetson_implementation: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    metric_changed: false
+    frozen_paper_claim: false
+    exposure_neutrality_claim: false
+    universal_superiority_claim: false
+    statistical_proof_claim: false
+    cross_cell_generality_claim: false
+    completed_calibration_claim: false

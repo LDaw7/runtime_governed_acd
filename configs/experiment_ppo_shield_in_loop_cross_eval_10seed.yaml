@@ -1,0 +1,94 @@
+ppo_shield_in_loop:
+  name: ppo_shield_in_loop_cross_eval_10seed
+  output_dir: results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed
+  reward_config: reward_v1_exposure_highregret.yaml
+  reward_version: reward_v1_exposure_highregret
+  training_environment_tier: clean
+  total_timesteps: 200000
+  training_seeds:
+    - 101
+    - 102
+    - 103
+    - 104
+    - 105
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+  evaluation_seeds:
+    - 2001
+    - 2002
+    - 2003
+    - 2004
+    - 2005
+    - 2006
+    - 2007
+    - 2008
+    - 2009
+    - 2010
+    - 2011
+    - 2012
+    - 2013
+    - 2014
+    - 2015
+    - 2016
+    - 2017
+    - 2018
+    - 2019
+    - 2020
+    - 2021
+    - 2022
+    - 2023
+    - 2024
+    - 2025
+    - 2026
+    - 2027
+    - 2028
+    - 2029
+    - 2030
+  episodes_per_seed: 1
+  max_steps: 60
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  ppo_agent: ppo_agent
+  training_modes:
+    - mode: unshielded
+      train: true
+      training_config: ppo_train_clean.yaml
+      checkpoint_search_roots:
+        - results/ppo_policy_evaluation/reward_v1_exposure_highregret/training
+        - results/ppo_policy_evaluation/reward_v1_exposure_highregret_5seed/training
+      checkpoint_root: results/ppo_policy_evaluation/reward_v1_exposure_highregret_10seed/training
+      training_shield_variant: no_shield
+    - mode: train_with_v0
+      train: true
+      training_config: experiment_ppo_train_with_v0_reward_v1.yaml
+      checkpoint_search_roots:
+        - results/ppo_policy_evaluation/shield_in_loop_v0_reward_v1/training
+        - results/ppo_policy_evaluation/shield_in_loop_v0_reward_v1_5seed/training
+      checkpoint_root: results/ppo_policy_evaluation/shield_in_loop_v0_reward_v1_10seed/training
+      training_shield_variant: shield_v0_coarse_high_regret_budget
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+    - mode: train_with_candidate
+      train: true
+      training_config: experiment_ppo_train_with_candidate_reward_v1.yaml
+      checkpoint_search_roots:
+        - results/ppo_policy_evaluation/shield_in_loop_candidate_reward_v1/training
+        - results/ppo_policy_evaluation/shield_in_loop_candidate_reward_v1_5seed/training
+      checkpoint_root: results/ppo_policy_evaluation/shield_in_loop_candidate_reward_v1_10seed/training
+      training_shield_variant: candidate_shield_v1_v5a
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+  eval_shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      shield_config:
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml

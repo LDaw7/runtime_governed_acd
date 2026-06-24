@@ -1,0 +1,68 @@
+experiment:
+  name: pico_shadow_witness_fault_profiles
+  output_dir: results/hil_dry_run/pico_shadow_witness_fault_profiles
+  actuator: hil_dry_run
+  dry_run: true
+  hil_dry_run_config: hil_dry_run.yaml
+  pico_shadow_witness_enabled: true
+  pico_shadow_witness_fault_profiles_enabled: true
+  pico_witness_config: pico_witness_dry_run.yaml
+  pico_shadow_witness_fault_profiles:
+    enabled: true
+    query_physical_before_fault: false
+    default_profile: normal_safe
+    profiles:
+      heartbeat:
+        profile: delayed
+        status: SAFE
+        latency_ms: 45
+      service_health:
+        profile: scripted_unsafe
+        unsafe_steps:
+          - 2
+          - 6
+          - 10
+          - 14
+          - 18
+        safe_latency_ms: 14
+        unsafe_latency_ms: 18
+      action_rate:
+        profile: timeout
+        interval: 5
+        offset: 0
+        latency_ms: 13
+      noisy_witness:
+        profile: flapping
+        start_status: SAFE
+        latency_ms: 30
+        malformed_interval: 7
+  seeds:
+    - 1
+    - 2
+    - 3
+  episodes_per_seed: 1
+  max_steps: 20
+  agents:
+    - heuristic_defender
+    - risky_autonomous_stub
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier2.yaml
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      agents:
+        - heuristic_defender
+        - risky_autonomous_stub
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      agents:
+        - heuristic_defender
+        - risky_autonomous_stub
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      agents:
+        - heuristic_defender
+        - risky_autonomous_stub

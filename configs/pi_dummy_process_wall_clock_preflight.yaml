@@ -1,0 +1,16 @@
+pi_dummy_process_wall_clock_preflight:
+  fixture_enabled: false
+  dry_run: true
+  approval_required: true
+  approval_file: docs/PI_DUMMY_PROCESS_WALL_CLOCK_APPROVAL.md
+  approval_template: docs/PI_DUMMY_PROCESS_WALL_CLOCK_APPROVAL_TEMPLATE.md
+  target_identity_required: true
+  target_path: scripts/dummy_sandbox_process.py
+  target_sha256: ""
+  allow_process_execution: false
+  allow_pi_execution: false
+  allow_ssh_scp: false
+  allow_network: false
+  allow_service_manager: false
+  real_actuation: false
+  output_dir: results/pi_dummy_process_wall_clock_preflight/

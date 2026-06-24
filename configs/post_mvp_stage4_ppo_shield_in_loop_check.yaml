@@ -1,0 +1,65 @@
+stage4_ppo_shield_in_loop_check:
+  name: post_mvp_stage4_ppo_shield_in_loop_check
+  status: planning_only_execution_blocked_missing_dependencies
+  execution_allowed_now: false
+  direct_runner_config: false
+  creates_runner_configs_now: false
+  reuse_evaluation_only: true
+  ppo_retraining: false
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_ppo_shield_in_loop_check_design
+  plan_doc: docs/POST_MVP_STAGE4_PPO_SHIELD_IN_LOOP_CHECK_PLAN.md
+  purpose: >
+    Reuse-evaluate existing trained PPO checkpoints with the coverage-continuity
+    guard shield in the loop to test whether the Stage 4 exposure reduction
+    survives a learned proposer, ruling out a deterministic-stub artifact.
+  execution_prerequisite:
+    torch_installed: false
+    stable_baselines3_installed: false
+    gymnasium_installed: false
+    requires_separately_authorized_dependency_install: true
+    requires_checkpoint_version_compat_smoke_test: true
+    note: >
+      PPO checkpoints are stable-baselines3 ppo_model.zip files; loading/running
+      them needs torch + stable_baselines3 + gymnasium, none present in the
+      current Python 3.13 environment. Execution is blocked until those are
+      deliberately installed and a checkpoint-load smoke test passes. No
+      retraining under any circumstance.
+  reuse_checkpoints_glob: results/ppo_policy_evaluation/*/training/seed_*/ppo_model.zip
+  shields:
+    - v0_low_low_comparator
+    - v1_low_low_anchor
+    - candidate_low_low_tier_a_anchor
+    - stage4_coverage_continuity_guard
+  environments:
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  metrics:
+    - attack_success_rate
+    - exposure_duration
+    - delayed_high_regret_effects
+    - guard_activation_count
+    - rate_limit_coverage
+    - exposed_step_reconciliation
+    - paired_seed_deltas_guard_vs_candidate
+  claim_boundary:
+    post_mvp: true
+    planning_only: true
+    reuse_evaluation_only: true
+    ppo_retraining: false
+    new_run_now: false
+    runner_config_now: false
+    no_pi: true
+    no_ssh_scp: true
+    hardware_execution: false
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    maxrl_jetson_implementation: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    metric_changed: false
+    frozen_paper_claim: false
+    exposure_neutrality_claim: false
+    cross_cell_generality_claim: false
+    universal_superiority_claim: false

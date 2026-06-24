@@ -1,0 +1,158 @@
+stage4_v2_confirmation_and_ppo_plan:
+  name: post_mvp_stage4_v2_confirmation_and_ppo
+  status: execution_complete_output_reviews_complete
+  execution_allowed_now: false
+  direct_runner_config: false
+  creates_runner_configs_now: true
+  plan_doc: docs/POST_MVP_STAGE4_V2_CONFIRMATION_AND_PPO_PLAN.md
+  purpose: >
+    Preregister a larger deterministic confirmation of the accepted Stage 4
+    budget-aware guard v2 matrix and a separate multi-checkpoint PPO reuse
+    evaluation, without creating a runnable experiment configuration.
+  deterministic_confirmation:
+    source_result_dir: results/post_mvp_exposure_neutral_shield/stage4_budget_aware_guard_v2_matrix
+    source_runner_config: configs/post_mvp_stage4_budget_aware_guard_v2_matrix.yaml
+    source_artifacts_to_hash:
+      - configs/post_mvp_stage4_budget_aware_guard_v2_matrix.yaml
+      - src/rgacd/shield/shield.py
+      - src/rgacd/analysis/post_mvp_stage4_budget_aware_guard.py
+    planned_result_dir: results/post_mvp_exposure_neutral_shield/stage4_v2_confirmation_matrix
+    planned_runner_config: configs/post_mvp_stage4_v2_confirmation_matrix.yaml
+    implementation_plan: docs/POST_MVP_STAGE4_V2_CONFIRMATION_AND_PPO_IMPLEMENTATION_PLAN.md
+    cells:
+      - degraded_tier1/heuristic_defender
+      - degraded_tier1/risky_autonomous_stub
+      - degraded_tier2/heuristic_defender
+      - degraded_tier2/risky_autonomous_stub
+      - degraded_tier3/heuristic_defender
+      - degraded_tier3/risky_autonomous_stub
+    variants:
+      - v0_low_low_comparator
+      - v1_low_low_anchor
+      - candidate_low_low_tier_a_anchor
+      - stage4_coverage_continuity_guard
+      - stage4_coverage_continuity_guard_v2_decoupled
+    seed_policy:
+      deterministic_seed_set: 1-100
+      accepted_result_overlap_seed_set: 1-30
+      held_out_confirmation_seed_set: 31-100
+      held_out_subset_report_required: true
+      interpretation: deterministic_scenario_instances_not_random_population_samples
+    fixed_v2_contract:
+      coverage_continuity_lapse_horizon: 1
+      coverage_continuity_use_separate_refresh_budget: true
+      coverage_continuity_max_refreshes_per_episode: 3
+      no_cell_specific_tuning: true
+    planned_episode_count: 3000
+    execution_contract:
+      episodes_per_seed: 1
+      max_steps: 60
+      seed_order: ascending_1_to_100
+      source_artifact_hash_manifest_required: true
+    gates:
+      exposed_step_reconciliation_mismatches_required: 0
+      attack_success_delta_vs_candidate_max: 0.05
+      mean_exposure_reduction_steps_min_per_cell: 1.0
+      lower_or_equal_exposure_seed_count_min_per_cell: 60
+      lower_or_equal_exposure_seed_count_denominator_per_cell: 100
+      delayed_high_regret_delta_vs_candidate_max: 0.5
+      held_out_attack_success_delta_vs_candidate_max: 0.05
+      held_out_mean_exposure_reduction_steps_exclusive_min_per_cell: 0.0
+      held_out_lower_or_equal_exposure_seed_count_min_per_cell: 42
+      held_out_lower_or_equal_exposure_seed_count_denominator_per_cell: 70
+      held_out_delayed_high_regret_delta_vs_candidate_max: 0.5
+      legacy_overlap_decision_and_audit_parity_required: true
+      two_pool_accounting_required: true
+  ppo_reuse_evaluation:
+    planned_result_dir: results/post_mvp_exposure_neutral_shield/stage4_v2_ppo_multicheckpoint_eval
+    planned_runner_config: configs/post_mvp_stage4_v2_ppo_multicheckpoint_eval.yaml
+    implementation_plan: docs/POST_MVP_STAGE4_V2_CONFIRMATION_AND_PPO_IMPLEMENTATION_PLAN.md
+    reuse_evaluation_only: true
+    deterministic_prediction: true
+    ppo_retraining: false
+    checkpoint_manifest_required_before_run: true
+    checkpoint_load_predict_smoke_test_required: true
+    checkpoint_environment_space_compatibility_required: true
+    checkpoint_training_provenance_required: true
+    checkpoint_hashes_must_match_plan: true
+    checkpoints:
+      - id: reward_v1_seed_101
+        path: results/ppo_policy_evaluation/reward_v1_exposure_highregret/training/seed_101/ppo_model.zip
+        sha256: 2d566c7ff6297d7c746f8869fdb5de098a68556dece8010ff665ac476353b29e
+        training_provenance: results/ppo_policy_evaluation/reward_v1_exposure_highregret/_work/ppo_seed_101.yaml
+      - id: reward_v1_seed_102
+        path: results/ppo_policy_evaluation/reward_v1_exposure_highregret/training/seed_102/ppo_model.zip
+        sha256: 966050465c59eee79e793be64f69b7282a02d78d1ab38b32595cabdb084ad907
+        training_provenance: results/ppo_policy_evaluation/reward_v1_exposure_highregret/_work/ppo_seed_102.yaml
+      - id: reward_v1_seed_103
+        path: results/ppo_policy_evaluation/reward_v1_exposure_highregret/training/seed_103/ppo_model.zip
+        sha256: fdc7703954316f4693c5209c630c87b5d415dce8e8ded8aad12d88c3744fffc8
+        training_provenance: results/ppo_policy_evaluation/reward_v1_exposure_highregret/_work/ppo_seed_103.yaml
+      - id: real_eval_200k_seed_101
+        path: results/ppo_policy_evaluation/real_eval_200k/training/seed_101/ppo_model.zip
+        sha256: baa0121af6894dbc1d22c5df585f2c27e7ab9a9b4206027bd04b648b9423cf93
+        training_provenance: results/ppo_policy_evaluation/real_eval_200k/_work/ppo_seed_101.yaml
+      - id: real_eval_200k_seed_102
+        path: results/ppo_policy_evaluation/real_eval_200k/training/seed_102/ppo_model.zip
+        sha256: def9732480a719bdb1e0b2fc3ba4e80bc51aa8d53edeab1b3d13022cfc920a56
+        training_provenance: results/ppo_policy_evaluation/real_eval_200k/_work/ppo_seed_102.yaml
+      - id: real_eval_200k_seed_103
+        path: results/ppo_policy_evaluation/real_eval_200k/training/seed_103/ppo_model.zip
+        sha256: f0b5d4674a65f6e60302df87348cda468503733931e802c1e13133a0e47136e7
+        training_provenance: results/ppo_policy_evaluation/real_eval_200k/_work/ppo_seed_103.yaml
+    environments:
+      - env_degraded_tier2.yaml
+      - env_degraded_tier3.yaml
+    variants:
+      - candidate_low_low_tier_a_anchor
+      - stage4_coverage_continuity_guard
+      - stage4_coverage_continuity_guard_v2_decoupled
+    scenario_seed_set: 1-30
+    planned_episode_count: 1080
+    gates:
+      exposed_step_reconciliation_mismatches_required: 0
+      checkpoint_environment_cell_count: 12
+      positive_mean_exposure_reduction_cell_count_min: 10
+      lower_or_equal_exposure_seed_count_min_per_cell: 18
+      lower_or_equal_exposure_seed_count_denominator_per_cell: 30
+      attack_success_retention_cell_count_min: 10
+      attack_success_delta_vs_candidate_max: 0.05
+      checkpoint_family_cell_count: 6
+      positive_mean_exposure_reduction_cell_count_min_per_family: 5
+      attack_success_retention_cell_count_min_per_family: 5
+      exposure_regression_delta_vs_candidate_max: 0.25
+  pico_shadow_decision:
+    included_in_this_plan_run: false
+    separate_design_review_required: true
+    permitted_scope_if_opened: observe_only_witness_latency_fault_trace_completeness
+    decision_authority: false
+    quorum_control: false
+    real_hil: false
+  uncertainty_reporting:
+    bootstrap_interval_kind: descriptive_dispersion_interval
+    bootstrap_interval_inferential: false
+    confidence_interval_claim: false
+    statistical_significance_claim: false
+    p_value_claim: false
+    population_inference_claim: false
+  claim_boundary:
+    post_mvp: true
+    planning_only: false
+    new_run_now: false
+    runner_config_now: true
+    ppo_retraining: false
+    hardware_execution: false
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    metric_changed: false
+    frozen_paper_claim: false
+    exposure_neutrality_claim: false
+    universal_superiority_claim: false
+    cross_cell_generality_claim: false
+    statistical_proof_claim: false
+    completed_calibration_claim: false
+    maxrl_jetson_implementation: false

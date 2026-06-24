@@ -1,0 +1,35 @@
+summary_type: pi_blocked_default_parity_lifecycle_timing
+source_scope: copied_back_raspberry_pi_blocked_default_parity
+claim_boundary: >
+  Pi lifecycle timing is available for the blocked/default parity path only.
+  It covers guarded no-op, marker default, and dummy default logs copied back
+  from the Raspberry Pi. Marker fixture and dummy fixture are desktop-only by
+  design in this comparison. This is not real HIL actuation evidence and not
+  completed calibrated digital-twin evidence.
+
+backends:
+  guarded_noop:
+    log: results/pi_local_parity_suite/guarded_noop/logs/real_hil_guarded_noop_events.jsonl
+    report: results/pi_local_parity_suite/guarded_noop/real_hil_guarded_noop_report.json
+  marker_default:
+    log: results/pi_local_parity_suite/marker_default/logs/local_sandbox_marker_backend_events.jsonl
+    report: results/pi_local_parity_suite/marker_default/local_sandbox_marker_backend_report.json
+  dummy_default:
+    log: results/pi_local_parity_suite/dummy_default/logs/local_dummy_process_backend_events.jsonl
+    report: results/pi_local_parity_suite/dummy_default/local_dummy_process_backend_report.json
+
+desktop_only_backends:
+  - marker_fixture
+  - dummy_fixture
+
+required_absent_backends:
+  - marker_fixture
+  - dummy_fixture
+  - pico
+  - quorum
+
+forbidden_paths:
+  - results/pi_local_parity_suite/marker_fixture/
+  - results/pi_local_parity_suite/dummy_fixture/
+  - results/pi_local_parity_suite/pico/
+  - results/pi_local_parity_suite/quorum/

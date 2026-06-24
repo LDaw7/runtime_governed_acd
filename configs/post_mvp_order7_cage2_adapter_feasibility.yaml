@@ -1,0 +1,23 @@
+order7_cage2_adapter_feasibility:
+  status: execution_authorized_development_only
+  execution:
+    development_only: true
+    non_comparative: true
+    transfer_result_allowed: false
+    outcome_comparison_allowed: false
+    hardware_execution: false
+  target:
+    source_root: external/CybORG_plus_plus/Debugged_CybORG/CybORG
+    source_tree_sha256: 8b5515ba9149a56f4e4f2c9d82027723c6e6a461dc32eafdb1586f116af944d4
+    scenario: CybORG/Shared/Scenarios/Scenario2.yaml
+    environment: sim
+    blue_agent: Blue
+    red_agent: B_lineAgent
+    interface: direct_blue_api
+  development:
+    seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+    rounds: 100
+    arms: [candidate_passthrough, no_op_governor, least_disruptive_restore_to_remove]
+  outputs:
+    directory: results/post_mvp_order7_cage2_adapter_feasibility
+    required_markers: [development_only, non_comparative, no_transfer_result]

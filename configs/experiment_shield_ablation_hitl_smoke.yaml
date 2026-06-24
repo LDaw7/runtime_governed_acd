@@ -1,0 +1,17 @@
+experiment:
+  name: shield_ablation_hitl_smoke
+  output_dir: results/shield_ablation_hitl_smoke
+  seeds: [1, 2, 3]
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_variants:
+    - name: full_hitl_enabled
+      shield_enabled: true
+      shield_config: shield_full_hitl_enabled.yaml
+

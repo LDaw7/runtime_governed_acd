@@ -1,0 +1,22 @@
+# Test-only local sandbox marker backend fixture.
+# This is not real-HIL approval and must not be used as production/HIL evidence.
+real_hil_enabled: true
+dry_run: false
+actuator: local_sandbox_marker_guarded
+real_actuator_backend: local_sandbox_marker
+approval_required: true
+approval_file: docs/HIL_REAL_ACTUATION_APPROVAL_TEMPLATE.md
+readiness_gate_required: true
+readiness_gate_config: configs/hil_readiness_gate.yaml
+sandbox_root: results/local_sandbox_marker_backend_test_fixture/sandbox/
+log_output_dir: results/local_sandbox_marker_backend_test_fixture/
+emergency_stop_file: results/local_sandbox_marker_backend_test_fixture/EMERGENCY_STOP
+allowed_marker_actions:
+  - MARKER_CREATE
+  - MARKER_DELETE
+  - MARKER_TOUCH
+  - MARKER_VERIFY_ABSENT
+  - MARKER_VERIFY_PRESENT
+max_marker_actions: 10
+max_run_seconds: 30
+allow_test_local_sandbox_approval: true

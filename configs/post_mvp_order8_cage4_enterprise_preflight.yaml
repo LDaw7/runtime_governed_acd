@@ -1,0 +1,29 @@
+order8_cage4_enterprise_preflight:
+  status: excluded_unavailable_python313_declared_requirements
+  acquisition:
+    repository: https://github.com/cage-challenge/cage-challenge-4.git
+    branch_to_resolve_once: main
+    local_source_root: external/cage_challenge_4_enterprise
+    source_commit: 8c3c50ca54b176c2de199847944e8dcc035497e3
+  execution:
+    acquisition_authorized: true
+    preflight_authorized: true
+    preflight_executed: false
+    development_only: true
+    outcome_comparison_allowed: false
+    hardware_execution: false
+  runtime:
+    python_executable: C:/Users/Lucas/AppData/Local/Programs/Python/Python313/python.exe
+    isolated_environment: external/cage4_enterprise_py313
+  preflight:
+    scenario_generator: EnterpriseScenarioGenerator
+    episode_steps_allowed: 0
+    source_tree_sha256: 77d72cd2279d222cdfbbe7a2aef8e36c6aebc3854dc337f07bea30125e968215
+    required_observations:
+      - blue_agent_identities
+      - reset_result_shape
+      - step_result_shape
+      - dynamic_action_spaces
+      - action_duration_semantics
+      - internal_red_green_status
+      - message_contract

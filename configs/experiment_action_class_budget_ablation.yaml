@@ -1,0 +1,54 @@
+experiment:
+  name: action_class_budget_ablation
+  output_dir: results/action_class_budget_ablation
+  seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_variants:
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+    - name: shield_v1_action_class_budgets
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets.yaml
+    - name: shield_v5a_pending_safe_mode_awareness
+      shield_enabled: true
+      shield_config: shield_v5a_pending_safe_mode_awareness.yaml
+    - name: shield_v1_action_class_budgets_v5a_pending_safe_mode
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml

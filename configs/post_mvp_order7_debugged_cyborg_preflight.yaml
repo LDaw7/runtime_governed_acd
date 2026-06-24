@@ -1,0 +1,67 @@
+order7_debugged_cyborg_preflight:
+  status: preflight_authorized
+  purpose: >-
+    Verify a pinned CybORG++ Debugged_CybORG source snapshot and freeze the
+    CAGE-2 adapter-facing semantics before any adapter, governed comparison,
+    or transfer study is implemented.
+  execution:
+    preflight_only: true
+    adapter_implementation_allowed: false
+    governed_comparison_allowed: false
+    transfer_study_run_allowed: false
+    hardware_execution: false
+  vendor:
+    upstream_url: https://github.com/alan-turing-institute/CybORG_plus_plus
+    upstream_commit: c343476cb4490ba3e850561e0d11e7036ce50822
+    upstream_archive_sha256: cf268ef011c352f52a7a60e11bf2538cdf26eb3a8a7e8496e557f5b177c7c205
+    source_root: external/CybORG_plus_plus/Debugged_CybORG/CybORG
+    source_tree_sha256: 8b5515ba9149a56f4e4f2c9d82027723c6e6a461dc32eafdb1586f116af944d4
+    expected_cyborg_version: '2.1'
+    license: MIT
+  runtime:
+    python: '3.13'
+    environment_path: external/cyborgpp_debugged_preflight_py313
+    package_pins:
+      gym: '0.26.2'
+      gymnasium: '1.3.0'
+      numpy: '2.3.3'
+      PyYAML: '6.0.2'
+      paramiko: '3.4.0'
+      prettytable: '3.16.0'
+  scenario:
+    path: CybORG/Shared/Scenarios/Scenario2.yaml
+    blue_agent: Blue
+    red_agent: B_lineAgent
+    seed: 7
+    lifecycle_probe_steps: 100
+  expected_blue_action_classes:
+    - Sleep
+    - Monitor
+    - Analyse
+    - Remove
+    - Restore
+    - DecoyApache
+    - DecoyFemitter
+    - DecoyHarakaSMPT
+    - DecoySSHD
+    - DecoySmss
+    - DecoySvchost
+    - DecoyTomcat
+    - DecoyVsftpd
+  native_metric:
+    name: operational_server_ot_service_unavailable_duration
+    host: Op_Server0
+    process_name: OTService
+    predicate: >-
+      Count each post-action timestep for which true simulator state shows no
+      process named OTService on Op_Server0.
+    not_metrics:
+      - exposure_duration
+      - raw_environment_reward
+  claim_boundary:
+    - simulator_preflight_only
+    - no_adapter
+    - no_governed_comparison
+    - no_transfer_result
+    - no_benchmark_generality
+    - no_real_hil_or_deployment

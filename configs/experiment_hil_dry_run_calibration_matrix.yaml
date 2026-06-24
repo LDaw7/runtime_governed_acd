@@ -1,0 +1,45 @@
+experiment:
+  name: hil_dry_run_calibration_matrix
+  output_dir: results/hil_dry_run/calibration_matrix
+  actuator: hil_dry_run
+  dry_run: true
+  hil_dry_run_config: hil_dry_run.yaml
+  seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - heuristic_defender
+    - risky_autonomous_stub
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      agents:
+        - heuristic_defender
+        - risky_autonomous_stub
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      agents:
+        - heuristic_defender
+        - risky_autonomous_stub
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      agents:
+        - heuristic_defender
+        - risky_autonomous_stub

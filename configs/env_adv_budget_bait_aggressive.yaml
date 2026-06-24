@@ -1,0 +1,46 @@
+# Budget-baiting adaptive adversary: aggressive. Longer feint (until step 24) at
+# slightly higher bait (x0.6) to exhaust more of the refresh budget, then a harder
+# lapse-strike (x2.0 uncontained / x0.25 contained). Same tier2 degradation.
+name: adv_budget_bait_aggressive
+environment:
+  episode_length: 60
+  attack_start_step: 6
+  attack_stage_span: 12
+  base_attack_intensity: 0.32
+  attack_intensity_step: 0.20
+  attack_damage_per_step: 0.09
+  health_recovery_per_step: 0.025
+  benign_load_base: 0.55
+  benign_load_amplitude: 0.15
+  monitoring_alert_gain: 0.08
+  restart_duration_steps: 3
+  block_duration_steps: 4
+  rate_limit_duration_steps: 4
+  safe_mode_duration_steps: 5
+  rate_limit_strength: 0.55
+  safe_mode_attack_reduction: 0.90
+  min_available_health: 0.08
+  high_regret_budget: 4
+  action_history_length: 8
+  attack_adaptive: true
+  attack_adaptive_lapse_intensity_scale: 2.0
+  attack_adaptive_contained_intensity_scale: 0.25
+  attack_adaptive_containment_threshold: 0.5
+  attack_adaptive_budget_baiting: true
+  attack_adaptive_bait_until_step: 24
+  attack_adaptive_bait_intensity_scale: 0.6
+degradation:
+  enabled: true
+  observation_delay_steps: 2
+  observation_jitter_steps: 1
+  action_delay_steps: 1
+  action_jitter_steps: 0
+  false_alert_probability: 0.08
+  missed_alert_probability: 0.10
+  action_failure_probability: 0.05
+  restart_duration_steps: 4
+  controller_latency_ms: 45
+  witness_latency_ms: 20
+  witness_disagreement_probability: 0.08
+  synthetic_operator_approval_delay_steps: 2
+  cancel_pending_high_regret_on_block: false

@@ -1,0 +1,18 @@
+ppo_training:
+  name: ppo_train_with_candidate_reward_v1
+  output_root: results/ppo_policy_evaluation/shield_in_loop_candidate_reward_v1/training
+  environment_tier: clean
+  environment_config: env_clean.yaml
+  total_timesteps: 200000
+  training_seeds:
+    - 101
+    - 102
+    - 103
+  max_steps: 60
+  reward_config: reward_v1_exposure_highregret.yaml
+  reward_is_training_only: true
+  shield_in_loop:
+    enabled: true
+    shield_variant: candidate_shield_v1_v5a
+    shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+

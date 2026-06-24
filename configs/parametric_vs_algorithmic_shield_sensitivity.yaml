@@ -1,0 +1,388 @@
+experiment:
+  name: parametric_vs_algorithmic_shield_sensitivity
+  output_dir: results/parametric_vs_algorithmic_shield_sensitivity
+  seeds:
+    - 1
+    - 2
+    - 3
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - heuristic_defender
+    - risky_autonomous_stub
+  environments:
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  claim_boundary:
+    no_pi: true
+    real_hil: false
+    ppo_retraining: false
+    quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+  matrix_notes:
+    purpose: Separate structural shield effects from budget/cooldown sensitivity.
+    seeds: Small scaffold only; expand only after interpreting this matrix.
+    common_mode_lens: Track shared degraded timing, false-alert, and action-lifecycle bottlenecks.
+  shield_variants:
+    - name: v0_budget_low_cooldown_low
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: low
+        cooldown_level: low
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 1
+        high_regret_cooldown_steps: 1
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_low_cooldown_default
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: low
+        cooldown_level: default
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 1
+        high_regret_cooldown_steps: 4
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_low_cooldown_high
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: low
+        cooldown_level: high
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 1
+        high_regret_cooldown_steps: 7
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_default_cooldown_low
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: default
+        cooldown_level: low
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 3
+        high_regret_cooldown_steps: 1
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_default_cooldown_default
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: default
+        cooldown_level: default
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 3
+        high_regret_cooldown_steps: 4
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_default_cooldown_high
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: default
+        cooldown_level: high
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 3
+        high_regret_cooldown_steps: 7
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_high_cooldown_low
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: high
+        cooldown_level: low
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 5
+        high_regret_cooldown_steps: 1
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_high_cooldown_default
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: high
+        cooldown_level: default
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 5
+        high_regret_cooldown_steps: 4
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v0_budget_high_cooldown_high
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: high
+        cooldown_level: high
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 5
+        high_regret_cooldown_steps: 7
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_low_cooldown_low
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: low
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_low_cooldown_default
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: default
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 1
+          recovery: 4
+          fallback: 6
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_low_cooldown_high
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: high
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 2
+          recovery: 6
+          fallback: 9
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_default_cooldown_low
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: default
+        cooldown_level: low
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 6
+          recovery: 2
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_default_cooldown_default
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: default
+        cooldown_level: default
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 6
+          recovery: 2
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 1
+          recovery: 4
+          fallback: 6
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_default_cooldown_high
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: default
+        cooldown_level: high
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 6
+          recovery: 2
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 2
+          recovery: 6
+          fallback: 9
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_high_cooldown_low
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: high
+        cooldown_level: low
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 9
+          recovery: 3
+          fallback: 2
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_high_cooldown_default
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: high
+        cooldown_level: default
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 9
+          recovery: 3
+          fallback: 2
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 1
+          recovery: 4
+          fallback: 6
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_budget_high_cooldown_high
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: high
+        cooldown_level: high
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 9
+          recovery: 3
+          fallback: 2
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 2
+          recovery: 6
+          fallback: 9
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false

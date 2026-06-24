@@ -1,0 +1,100 @@
+pico_shadow_v2_observability_implementation_plan:
+  name: pico_shadow_v2_observability_implementation_readiness
+  status: planning_only
+  execution_allowed_now: false
+  direct_runner_config: false
+  creates_runner_configs_now: false
+  creates_device_inventory_now: false
+  creates_physical_result_directory_now: false
+  implementation_plan_doc: docs/PICO_SHADOW_V2_OBSERVABILITY_IMPLEMENTATION_READINESS.md
+  design_doc: docs/PICO_SHADOW_V2_OBSERVABILITY_DESIGN.md
+  design_review_doc: docs/PICO_SHADOW_V2_OBSERVABILITY_DESIGN_REVIEW.md
+  existing_components:
+    bridge: src/rgacd/hil/pico_shadow_witness.py
+    trace_validator: src/rgacd/analysis/trace_validator.py
+    bridge_tests: tests/test_pico_shadow_witness.py
+  future_modules:
+    - fixed_inventory_config_validator
+    - host_monotonic_shadow_bridge_extension
+    - paired_control_shadow_comparator
+    - trace_validator_extension
+    - observability_report_writer
+    - manifest_writer
+    - no_device_test_suite
+  future_artifacts:
+    - reviewed_fixed_witness_inventory
+    - paired_smoke_runner_config
+    - bounded_shadow_matrix_runner_config
+    - identity_preflight_report
+    - paired_parity_diff_report
+    - host_monotonic_timing_report
+    - query_cleanup_report
+  fail_closed_requirements:
+    reviewed_fixed_role_node_port_mapping_required: true
+    arbitrary_serial_discovery_allowed: false
+    arbitrary_port_scan_allowed: false
+    shell_true_allowed: false
+    public_network_allowed: false
+    service_control_allowed: false
+    firewall_tc_network_change_allowed: false
+    gpio_actuation_allowed: false
+    pico_control_allowed: false
+    pico_quorum_control_allowed: false
+    action_shield_metric_drift_allowed: 0
+    explicit_physical_run_decision_required: true
+  required_event_fields:
+    dry_run: true
+    shadow_only: true
+    quorum_used_for_decision: false
+    shield_dependency: false
+    affects_action: false
+    action_unchanged: true
+  host_timing_contract:
+    monotonic_clock: time.perf_counter_ns
+    start_completion_elapsed_required: true
+    clock_source_resolution_required: true
+    device_reported_latency_separately_labelled: true
+  absent_until_later_review: []
+  booleans_scope: >-
+    The status / execution_allowed_now / creates_*_now booleans above describe the
+    I0 implementation-plan footprint only. Stages I1-I4 are separate authorized
+    branches whose artifacts are listed under smoke_branch.
+  smoke_branch:
+    authorized: true
+    authorized_on: "2026-06-20"
+    no_device_stages_complete: [I1_inventory, I2_smoke, I3_matrix, I4_fault_replay]
+    inventory_config: configs/pico_shadow_v2_witness_inventory.yaml
+    smoke_config: configs/pico_shadow_v2_observability_smoke.yaml
+    matrix_config: configs/pico_shadow_v2_observability_matrix.yaml
+    fault_config: configs/pico_shadow_v2_observability_fault_profiles.yaml
+    harness: scripts/run_pico_shadow_v2_smoke.py
+    smoke_results: results/pico_shadow_v2_observability_smoke/
+    matrix_results: results/pico_shadow_v2_observability_matrix/
+    fault_results: results/pico_shadow_v2_observability_fault_profiles/
+    physical_run_config: configs/pico_shadow_v2_physical_run.yaml
+    physical_run_runbook: docs/PICO_SHADOW_V2_PHYSICAL_RUN_RUNBOOK.md
+    physical_run_results: results/pico_shadow_v2_physical_run/
+    physical_run_executed: true
+    physical_run_executed_on: "2026-06-20"
+    physical_run_host: raspberry-pi-with-4-attached-picos
+    note: >-
+      Stages I1-I4 complete NO-DEVICE (synthetic votes). The physical run was
+      EXECUTED on the Raspberry Pi on 2026-06-20 with real serial witness queries
+      (observe-only): 3 paired seeds, ZERO drift, noninterference clean,
+      real-actuation count 0, identity match. Pico shadow remains observe-only; no
+      actuation, no quorum control, no real HIL.
+  claim_boundary:
+    planning_only: true
+    pico_device_execution_now: false
+    pico_decision_authority: false
+    pico_quorum_control: false
+    real_hil: false
+    actuator_timing_claim: false
+    completed_calibration_claim: false
+    production_ot_claim: false
+    shield_changed: false
+    simulator_changed: false
+    reward_changed: false
+    action_space_changed: false
+    ppo_retraining: false
+    frozen_paper_claim: false

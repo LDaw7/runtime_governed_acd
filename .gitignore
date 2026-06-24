@@ -1,0 +1,64 @@
+results/
+test_run_outputs/
+.pytest_cache/
+pytest_tmp/
+pytest-cache-files-*/
+__pycache__/
+*.pyc
+# Python/cache/env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.env.*
+
+# Do not publish tests
+tests/
+
+# Do not publish generated evidence/results/logs
+results/
+outputs/
+runs/
+logs/
+artifacts/
+*.log
+*.jsonl
+*.csv
+*.parquet
+*.sqlite
+*.db
+
+# Do not publish LLM/model files
+models/
+llm/
+llms/
+checkpoints/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+
+# Do not publish docs/markdown except README.md
+*.md
+!README.md
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vendored external environments (CybORG++ etc.) - not part of the tracked repo
+external/
+

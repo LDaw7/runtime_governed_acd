@@ -1,0 +1,29 @@
+order7_cage2_scenario_regime_matrix:
+  status: execution_complete_harmful_no_rerun
+  execution:
+    implementation_authorized: true
+    matrix_execution_authorized: true
+    development_only: false
+    hardware_execution: false
+  target:
+    source_root: external/CybORG_plus_plus/Debugged_CybORG/CybORG
+    source_tree_sha256: 8b5515ba9149a56f4e4f2c9d82027723c6e6a461dc32eafdb1586f116af944d4
+    environment: sim
+    interface: direct_blue_api
+    red_agent: B_lineAgent
+    blue_proposer: BlueReactRestoreAgent
+  matrix:
+    scenarios:
+      - CybORG/Shared/Scenarios/Scenario1b.yaml
+      - CybORG/Shared/Scenarios/Scenario2.yaml
+    arms: [candidate_passthrough, no_op_governor, least_disruptive_restore_to_remove]
+    rounds: 100
+    reference_seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120]
+    heldout_seeds: [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140]
+  metrics:
+    primary: operational_server_ot_service_unavailable_duration
+    retention: red_operational_server_privileged_duration
+    raw_snapshot_reconciliation_required: true
+  outputs:
+    result_directory: results/post_mvp_order7_cage2_scenario_regime_matrix
+    outcome_comparison_allowed: true

@@ -1,0 +1,27 @@
+# Candidate v2 implemented behind enable_safe_mode_idempotence.
+shield:
+  enabled: true
+  enable_safe_mode_idempotence: true
+  high_regret_cooldown_steps: 4
+  high_regret_budget_per_episode: 3
+  rolling_window_size: 10
+  rolling_high_regret_limit: 2
+  anti_oscillation_window: 4
+  high_regret_evidence_threshold: 0.62
+  safe_mode_evidence_threshold: 0.82
+  safe_mode_health_threshold: 0.12
+  max_interventions_before_safe_mode: 6
+  witness:
+    enabled: true
+    witness_count: 4
+    quorum_threshold: 2
+    disagreement_probability: 0.05
+    latency_ms: 5
+  human:
+    enabled: false
+    mode: no_human
+    base_delay_steps: 1
+implemented_features:
+  variant: shield_v2_safe_mode_idempotent
+  behaviour: SAFE_MODE proposed while safe_mode_active is true becomes NO_OP.
+  reason_code: safe_mode:already_active_idempotent

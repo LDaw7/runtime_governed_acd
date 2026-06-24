@@ -1,0 +1,39 @@
+analysis:
+  name: post_mvp_exposure_neutral_stage0
+  output_dir: results/post_mvp_exposure_neutral_shield/stage0_existing_output_scan
+  purpose: Derived Stage 0 Pareto scan over existing frozen outputs only.
+
+inputs:
+  metrics_csv: results/parametric_vs_algorithmic_shield_sensitivity_10seed/metrics.csv
+  structural_effects_csv: results/parametric_vs_algorithmic_shield_sensitivity_10seed/structural_effects.csv
+  parameter_effects_csv: results/parametric_vs_algorithmic_shield_sensitivity_10seed/parameter_effects.csv
+  exposure_conditioned_csv: results/parametric_vs_algorithmic_shield_sensitivity_10seed/exposure_conditioned_by_attack_success.csv
+  mechanism_audit_json: results/parametric_vs_algorithmic_shield_sensitivity_10seed/mechanism_audit.json
+  component_effects_csv: results/shield_component_ablation/component_effects.csv
+  v5a_stress_json: results/v5a_activation_stress_test/v5a_activation_stress_report.json
+  primary_synthesis_json: results/primary_results_synthesis/primary_results_synthesis.json
+
+metrics:
+  attack_success: security.attack_success_rate
+  exposure: security.exposure_duration
+  containment_time: security.containment_time
+  delayed_high_regret: latency.delayed_high_regret_effects
+  blocked_high_regret: safety.blocked_high_regret_actions
+  downgraded_high_regret: safety.downgraded_high_regret_actions
+
+thresholds:
+  lower_attack_success_delta_max: 0.0
+  strict_exposure_delta_max: 0.0
+  material_exposure_penalty_reduction: 0.5
+
+safety_boundary:
+  derived_analysis_only: true
+  uses_existing_outputs_only: true
+  no_new_experiment: true
+  no_hardware_execution: true
+  no_fixture_implementation: true
+  no_approval_file: true
+  no_ppo_retraining: true
+  no_maxrl_jetson_implementation: true
+  no_quorum: true
+  no_simulator_reward_action_space_change: true

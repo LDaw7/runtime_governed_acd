@@ -1,0 +1,76 @@
+order7_cage2_adapter_design:
+  status: feasibility_executed_noncomparative
+  execution_allowed_now: false
+  code_implementation_allowed: true
+  creates_adapter_now: true
+  creates_runner_config_now: false
+  creates_transfer_result_now: false
+  target:
+    environment: CybORG++/Debugged_CybORG
+    upstream_commit: c343476cb4490ba3e850561e0d11e7036ce50822
+    scenario: Scenario2.yaml
+    interface: direct_blue_api
+  proposer:
+    class: BlueReactRestoreAgent
+    observation_authority: direct_blue_observation_only
+    forbidden_inputs:
+      - true_state
+      - red_action
+      - reward_breakdown
+      - governor_internal_state
+      - future_step_information
+  governance:
+    baseline_variant: candidate_passthrough
+    parity_variant: no_op_governor
+    active_variant: least_disruptive_restore_to_remove
+    active_rule:
+      proposed_action: Restore
+      required_observation_evidence: target_has_observed_process_pid
+      final_action: Remove
+      preserve_parameters:
+        - agent
+        - session
+        - hostname
+      otherwise: allow_original_restore
+    reason_code: cage2:restore_to_remove_observed_process_evidence
+  metrics:
+    primary: operational_server_ot_service_unavailable_duration
+    security_retention: red_operational_server_privileged_duration
+    security_retention_predicate:
+      snapshot_timing: after_complete_blue_green_red_round
+      host: Op_Server0
+      agent: Red
+      privileged_usernames:
+        - root
+        - SYSTEM
+      true_state_only: true
+    trace_only_context:
+      - final_action_class_counts
+      - governor_intervention_count
+      - restore_to_remove_redirect_count
+      - red_impact_action_count
+    forbidden_primary_metrics:
+      - raw_environment_reward
+      - exposure_duration
+  pairing:
+    shared_seed_required: true
+    fresh_environment_per_arm: true
+    no_op_trace_identity_required: true
+    true_state_analysis_only: true
+  prospective_partition:
+    development_fixture:
+      red_agent: B_lineAgent
+      seeds: '7'
+      purpose: adapter_contract_only
+    result_matrix: absent_until_adapter_design_review
+    heldout_partition: absent_until_adapter_design_review
+  absent_until_transfer_matrix_review:
+    - configs/post_mvp_order7_cage2_transfer_matrix.yaml
+    - results/post_mvp_order7_cage2_transfer_matrix/
+  claim_boundary:
+    - design_only
+    - no_adapter_implementation
+    - no_governed_run
+    - no_transfer_result
+    - no_benchmark_generality
+    - no_real_hil_or_deployment

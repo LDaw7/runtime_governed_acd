@@ -1,0 +1,214 @@
+Metadata-Version: 2.4
+Name: runtime-governed-acd
+Version: 0.1.0
+Summary: Runtime-governed autonomous cyber-defence research framework.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: matplotlib>=3.7
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Provides-Extra: rl
+Requires-Dist: stable-baselines3>=2.3; extra == "rl"
+Requires-Dist: gymnasium>=0.29; extra == "rl"
+
+# Runtime-Governed Autonomous Cyber Defence
+
+This repository implements a low-cost experimental framework for studying runtime-governed autonomous cyber-defence action selection under simulated and hardware-inspired deployment constraints. It does not implement a production IDS, does not claim real-world deployment validity, and does not introduce a new RL algorithm.
+
+The MVP runs entirely on a normal desktop. All attack behaviour is synthetic and local to the simulator: no public-network scanning, exploitation, credential access, malware, persistence, or third-party traffic is implemented.
+
+## Project Status And Integration Notes
+
+- [CHANGED.md](CHANGED.md) - MVP change summary.
+- [PROGRESS.md](PROGRESS.md) - Current status and next steps.
+- [SESSION.md](SESSION.md) - Integration map and future-agent context.
+- [docs/METRICS.md](docs/METRICS.md) - Metric definitions, scope, and limitations.
+- [docs/DELAYED_ACTIONS.md](docs/DELAYED_ACTIONS.md) - Delayed-action provenance and in-flight command semantics.
+- [docs/SHIELD_REDESIGN_MEMO.md](docs/SHIELD_REDESIGN_MEMO.md) - Shield v0 baseline findings and candidate redesign plan.
+- [docs/PPO_EXPERIMENT_DESIGN.md](docs/PPO_EXPERIMENT_DESIGN.md) - PPO policy-evaluation design and guardrails.
+- [docs/PPO_TRAINING_REDESIGN_MEMO.md](docs/PPO_TRAINING_REDESIGN_MEMO.md) - PPO training/reward diagnostic plan after the 50k and 200k PPO runs.
+- [results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed/report_package/ppo_simulation_evidence_report.md](results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed/report_package/ppo_simulation_evidence_report.md) - Consolidated PPO simulation evidence package.
+- [docs/HIL_PLANNING_PACKAGE.md](docs/HIL_PLANNING_PACKAGE.md) - HIL planning gateway; planning only, no hardware implementation.
+- [docs/HIL_DRY_RUN_IMPLEMENTATION.md](docs/HIL_DRY_RUN_IMPLEMENTATION.md) - HIL dry-run instrumentation; no real actuation.
+- [results/hil_dry_run/calibration_matrix/hil_calibration_readiness_report.md](results/hil_dry_run/calibration_matrix/hil_calibration_readiness_report.md) - Dry-run calibration-readiness report; no real actuation.
+- [docs/PI_DRY_RUN_DEPLOYMENT_PLAN.md](docs/PI_DRY_RUN_DEPLOYMENT_PLAN.md) - Pi dry-run deployment planning; no Pi execution implementation.
+- [docs/PI_LOCAL_DRY_RUN.md](docs/PI_LOCAL_DRY_RUN.md) - Pi local dry-run script usage and validation; no real actuation.
+- [results/hil_planning_package/hil_experiment_plan.md](results/hil_planning_package/hil_experiment_plan.md) - Detailed HIL experiment plan and package index.
+- [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md) - One-stop project state snapshot.
+- [docs/EVIDENCE_REGISTER.md](docs/EVIDENCE_REGISTER.md) - Evidence, scope, limitations, and next validation register.
+- [docs/PAPER_OUTLINE.md](docs/PAPER_OUTLINE.md) - Paper-style outline for the current simulation evidence.
+
+Current status: deterministic shield design is consolidated, PPO simulation evidence is consolidated, HIL planning is complete, dry-run HIL instrumentation is available, and Pi dry-run deployment planning is documented. Real HIL actuation has not started, and real hardware commands remain blocked.
+
+Current audit tools:
+
+- `python scripts/audit_mvp_results.py --metrics results/mvp_matrix/metrics.csv`
+- `python scripts/validate_traces.py --logs results/mvp_matrix/logs`
+- `python -m rgacd.experiments.runner configs/experiment_shield_ablation_matrix.yaml --output-dir results/shield_ablation_smoke`
+- `python scripts/analyse_shield_ablation.py --metrics results/shield_ablation_smoke/metrics.csv`
+- `python scripts/make_paper_tables.py --metrics results/mvp_matrix/metrics.csv --condition-deltas results/mvp_matrix/condition_deltas.csv --output-dir results/mvp_matrix/tables`
+- `python scripts/write_interpretation_reports.py --deterministic-metrics results/deterministic_baseline_matrix/metrics.csv`
+- `python scripts/generate_shield_diagnostics.py --logs results/shield_ablation_20seed/logs --metrics results/shield_ablation_20seed/metrics.csv --output-dir results/shield_ablation_20seed`
+- `python scripts/analyse_safe_mode_idempotence.py --metrics results/safe_mode_idempotence_ablation/metrics.csv --output results/safe_mode_idempotence_ablation/safe_mode_idempotence_report.md`
+- `python scripts/analyse_pending_safe_mode_awareness.py --metrics results/pending_safe_mode_awareness_ablation/metrics.csv --output results/pending_safe_mode_awareness_ablation/pending_safe_mode_awareness_report.md`
+- `python scripts/analyse_action_class_budgets.py --metrics results/action_class_budget_ablation/metrics.csv --logs results/action_class_budget_ablation/logs --output results/action_class_budget_ablation/action_class_budget_report.md`
+- `python scripts/analyse_shield_selection.py --metrics results/shield_selection_matrix/metrics.csv --output results/shield_selection_matrix/shield_selection_report.md`
+- `python scripts/train_ppo.py configs/experiment_ppo_policy_evaluation.yaml --output-dir results/ppo_policy_evaluation/training --total-timesteps 2000 --seed 101 --environment-tier clean`
+- `python -m rgacd.experiments.runner configs/experiment_ppo_policy_evaluation.yaml --output-dir results/ppo_policy_evaluation/evaluation`
+- `python scripts/analyse_ppo_evaluation.py --metrics results/ppo_policy_evaluation/evaluation/metrics.csv --output-dir results/ppo_policy_evaluation/evaluation`
+- Real PPO policy-evaluation run: `python scripts/run_ppo_real_evaluation.py configs/experiment_ppo_policy_evaluation_real.yaml --overwrite`
+- Real PPO analysis: `python scripts/analyse_ppo_evaluation.py --metrics results/ppo_policy_evaluation/real_eval/metrics.csv --output-dir results/ppo_policy_evaluation/real_eval --trace-report results/ppo_policy_evaluation/real_eval/trace_validation_report.md`
+- PPO root-cause diagnostics: `python scripts/generate_ppo_diagnostics.py --logs results/ppo_policy_evaluation/real_eval/logs --metrics results/ppo_policy_evaluation/real_eval/metrics.csv --output-dir results/ppo_policy_evaluation/real_eval`
+- PPO 200k unchanged-reward run: `python scripts/run_ppo_real_evaluation.py configs/experiment_ppo_policy_evaluation_200k.yaml --overwrite`
+- PPO 200k diagnostics: `python scripts/generate_ppo_diagnostics.py --logs results/ppo_policy_evaluation/real_eval_200k/logs --metrics results/ppo_policy_evaluation/real_eval_200k/metrics.csv --output-dir results/ppo_policy_evaluation/real_eval_200k`
+- PPO 50k-vs-200k comparison: `python scripts/compare_ppo_training_duration.py --baseline-metrics results/ppo_policy_evaluation/real_eval/metrics.csv --longer-metrics results/ppo_policy_evaluation/real_eval_200k/metrics.csv --output-dir results/ppo_policy_evaluation/training_duration_comparison`
+- PPO reward-v1 run: `python scripts/run_ppo_real_evaluation.py configs/experiment_ppo_policy_evaluation_reward_v1.yaml --overwrite`
+- PPO reward-v1 trace-fix eval-only rerun: `python scripts/run_ppo_real_evaluation.py configs/experiment_ppo_policy_evaluation_reward_v1_tracefix.yaml --skip-training`
+- PPO reward-v0 vs trace-clean reward-v1 comparison: `python scripts/compare_ppo_rewards.py --reward-v0-metrics results/ppo_policy_evaluation/real_eval_200k/metrics.csv --reward-v1-metrics results/ppo_policy_evaluation/reward_v1_exposure_highregret_tracefix/metrics.csv --output-dir results/ppo_policy_evaluation/reward_comparison`
+- PPO shield-in-the-loop training/cross-evaluation: `python scripts/run_ppo_shield_in_loop_experiment.py configs/experiment_ppo_shield_in_loop_cross_eval.yaml`
+- PPO shield-in-loop analysis: `python scripts/analyse_ppo_shield_in_loop.py --metrics results/ppo_policy_evaluation/shield_in_loop_cross_eval/metrics.csv --output-dir results/ppo_policy_evaluation/shield_in_loop_cross_eval --trace-report results/ppo_policy_evaluation/shield_in_loop_cross_eval/trace_validation_report.md`
+- PPO shield-in-loop 5-seed replication: `python scripts/run_ppo_shield_in_loop_experiment.py configs/experiment_ppo_shield_in_loop_cross_eval_5seed.yaml`
+- PPO shield-in-loop seed-count comparison: `python scripts/compare_ppo_shield_in_loop_seed_counts.py --baseline-metrics results/ppo_policy_evaluation/shield_in_loop_cross_eval/metrics.csv --expanded-metrics results/ppo_policy_evaluation/shield_in_loop_cross_eval_5seed/metrics.csv --output-dir results/ppo_policy_evaluation/shield_in_loop_seed_count_comparison`
+- PPO shield-in-loop 10-seed replication: `python scripts/run_ppo_shield_in_loop_experiment.py configs/experiment_ppo_shield_in_loop_cross_eval_10seed.yaml`
+- PPO 5-vs-10 seed-count comparison: `python scripts/compare_ppo_shield_in_loop_seed_counts.py --baseline-metrics results/ppo_policy_evaluation/shield_in_loop_cross_eval_5seed/metrics.csv --expanded-metrics results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed/metrics.csv --output-dir results/ppo_policy_evaluation/shield_in_loop_seed_count_comparison_10seed --baseline-label 5seed --expanded-label 10seed --output-prefix shield_in_loop_5seed_vs_10seed_summary --report-name shield_in_loop_10seed_report.md --existing-seeds 101,102,103,104,105 --new-seeds 106,107,108,109,110 --verdict-mode 10seed`
+- Tiny PPO plumbing smoke config: `configs/experiment_ppo_policy_evaluation_smoke.yaml`
+- HIL dry-run smoke: `python scripts/run_hil_dry_run.py --config configs/hil_dry_run.yaml --output-dir results/hil_dry_run/smoke`
+- HIL dry-run integration smoke: `python -m rgacd.experiments.runner configs/experiment_hil_dry_run_integration_smoke.yaml --output-dir results/hil_dry_run/integration_smoke`
+- HIL dry-run calibration matrix: `python -m rgacd.experiments.runner configs/experiment_hil_dry_run_calibration_matrix.yaml --output-dir results/hil_dry_run/calibration_matrix`
+- HIL calibration readiness: `python scripts/analyse_hil_calibration_readiness.py --logs results/hil_dry_run/calibration_matrix/logs --output-dir results/hil_dry_run/calibration_matrix`
+
+Transfer metrics are cross-condition metrics, not single-run metrics. Hardware latency is not real hardware latency until HIL is enabled; desktop runs report simulated latency only.
+Fresh logs include action/proposal provenance IDs and explicit `action_effect_applied` events so delayed actions and `SAFE_MODE` effects can be audited.
+Safe-mode idempotence and delayed in-flight action effects are now quantified in `metrics.csv`; trace validation still reports provenance-aware occurrences as info when useful.
+
+Current deterministic ablation evidence suggests cooldown/budget and witness-quorum layers can introduce safety/containment trade-offs under degraded timing. Do not tune shield thresholds until the larger deterministic results, paired deltas, and trace validation are inspected together.
+Root-cause diagnostics for the 20-seed ablation are under `results/shield_ablation_20seed/` and support the current interpretation. PPO support now exists only as a policy-evaluation branch; it must not tune shield thresholds or change simulator dynamics.
+
+The current shield is frozen in documentation as `shield_v0_coarse_high_regret_budget`. Candidate redesign configs exist. `shield_v2_safe_mode_idempotent`, `shield_v5a_pending_safe_mode_awareness`, `shield_v1_action_class_budgets`, and `shield_v1_action_class_budgets_v5a_pending_safe_mode` are implemented as opt-in variants. The v2 comparison showed decision-time idempotence was not enough; the v5a comparison reduced executed repeated SAFE_MODE effects by cancelling pending duplicate SAFE_MODE actions without increasing attack success. The v1 comparison reduced the v0 attack-success penalty in degraded tier 2 and tier 3, while still exposing a delayed high-regret trade-off.
+
+The consolidated deterministic shield-selection matrix under `results/shield_selection_matrix/` recommends `candidate_shield_v1_v5a` as the pre-PPO candidate while keeping v0 as the preserved baseline. PPO is implemented as a controlled policy-evaluation extension only; the first real PPO run has not yet confirmed the candidate shield as better than v0 for learned policies.
+
+The deterministic shield-selection phase is consolidated in `results/shield_selection_matrix/report_package/`. Start with `deterministic_shield_selection_report.md` and `one_page_summary.md` before running PPO evaluation.
+
+The first real PPO policy-evaluation run is under `results/ppo_policy_evaluation/real_eval/`. It trained three clean-simulation PPO checkpoints for 50k timesteps each and evaluated 1440 episodes across clean/degraded tiers, static/heuristic/risky baselines, unshielded PPO, PPO + v0, and PPO + `candidate_shield_v1_v5a`. Trace validation is clean, but failure gates mark the run as preliminary: reward improvements do not consistently align with independent metrics, unshielded PPO exceeds the risky stub on weak-evidence high-regret attempts in degraded tier 3, and the candidate shield does not improve over v0 for PPO in this first run. Do not tune shields from this result.
+
+The longer-training PPO diagnostic is under `results/ppo_policy_evaluation/real_eval_200k/`. It keeps the same reward, simulator, shields, action space, training seeds, and evaluation seeds while changing only PPO timesteps from 50k to 200k. Trace validation remains clean: 1440 files / 1440 episodes, 0 failures, 0 warnings, and 50 info-only lifecycle notes. The 50k-vs-200k comparison is under `results/ppo_policy_evaluation/training_duration_comparison/` and concludes: **Longer training helped reward only: reward redesign needed**. This is a training/reward finding, not a shield-tuning instruction.
+
+Reward-v1 is implemented as `reward_v1_exposure_highregret`. The first run under `results/ppo_policy_evaluation/reward_v1_exposure_highregret/` exposed a single invalid downgrade log. The diagnostic is `results/ppo_policy_evaluation/reward_v1_exposure_highregret/trace_failure_diagnostic.md`: the cause was audit serialization of a zero-delta downgrade, not a shield/action execution inconsistency. The trace-clean eval-only rerun is under `results/ppo_policy_evaluation/reward_v1_exposure_highregret_tracefix/` and reports 1440 files / 1440 episodes, 0 failures, 0 warnings, and 164 info-only lifecycle notes. Reward-v1 improves several independent metrics relative to reward-v0 200k, especially degraded-tier exposure and weak-evidence high-regret attempts, but the reward comparison verdict remains **Reward v1 inconclusive: inspect action distribution** because PPO + candidate still has worse degraded-tier exposure than PPO + v0. PPO remains blocked from HIL, and shield thresholds remain frozen.
+
+Shield-in-the-loop PPO training is now implemented as a labelled policy-training experiment. PPO still emits the same six raw actions, but the training wrapper can apply v0 or `candidate_shield_v1_v5a` inside `step()` and train from the shielded transition outcome. The cross-evaluation under `results/ppo_policy_evaluation/shield_in_loop_cross_eval/` is trace-clean and currently reports **Shield-in-loop training improved PPO-candidate alignment: run larger seed count**. This is still simulation-only PPO evidence; HIL remains blocked and v0 remains a required PPO comparator.
+
+The 5-seed shield-in-loop replication is under `results/ppo_policy_evaluation/shield_in_loop_cross_eval_5seed/`. It reuses checkpoints for seeds 101-103 and trains only missing seeds 104-105 in replication-specific checkpoint directories. The seed-count comparison under `results/ppo_policy_evaluation/shield_in_loop_seed_count_comparison/` reports **5-seed replication confirms shield-in-loop PPO: run 10 seeds**. Candidate remains promising, but v0 still brakes PPO harder in aggregate candidate-vs-v0 diagnostics, so PPO remains blocked from HIL.
+
+The 10-seed shield-in-loop replication is under `results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed/`. It reuses checkpoints for seeds 101-105 and trains only missing seeds 106-110 in replication-specific checkpoint directories. The 5-vs-10 comparison under `results/ppo_policy_evaluation/shield_in_loop_seed_count_comparison_10seed/` reports **10-seed replication confirms shield-in-loop PPO as simulation evidence**. This is now acceptable as simulation-scale PPO evidence, but it is not HIL evidence. `candidate_shield_v1_v5a` remains the PPO/HIL candidate and v0 remains the required comparator.
+
+The PPO simulation evidence phase is consolidated under `results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed/report_package/`. Start with `ppo_simulation_evidence_report.md` and `one_page_ppo_summary.md`. HIL remains blocked pending a separate HIL planning package.
+
+The HIL planning package is now under `docs/HIL_PLANNING_PACKAGE.md` and `results/hil_planning_package/`. It defines objectives, safety boundaries, metrics, calibration plan, run matrix, and go/no-go checks. It does not implement hardware and does not unblock real commands.
+
+The HIL dry-run branch has started with instrumentation only. `scripts/run_hil_dry_run.py` records what would happen for the six local actions under `results/hil_dry_run/`; `scripts/analyse_hil_dry_run.py` and `scripts/analyse_hil_calibration_readiness.py` summarise those logs. The standalone smoke output under `results/hil_dry_run/smoke/` accepted all six actions in dry-run mode and trace validation reported 0 failures / 0 warnings. The experiment-runner integration smoke under `results/hil_dry_run/integration_smoke/` completed 12 episode runs and 240 dry-run command lifecycles with 0 failures / 0 warnings. The dry-run calibration matrix under `results/hil_dry_run/calibration_matrix/` completed 240 episode runs and 14,400 dry-run command lifecycles, exercised all six actions, linked all commands back to simulator action events, and produced the verdict **Ready for Pi dry-run deployment planning**. This is still dry-run instrumentation only; real HIL actuation remains blocked.
+
+The Pi dry-run deployment planning package is under `docs/PI_DRY_RUN_DEPLOYMENT_PLAN.md` and `results/hil_dry_run/pi_dry_run_planning/`. It defines a local Pi dry-run script mode, safety boundary, file-sync plan, runtime checklist, log collection plan, and go/no-go checklist. The next branch after review is `feature/pi-dry-run-local-script`, and it must remain dry-run only.
+
+The Pi local dry-run script branch is implemented for dry-run use only. `scripts/run_pi_hil_dry_run_local.py` runs the six-action HIL dry-run lifecycle with Pi-safe runtime checks using `configs/hil_pi_local_dry_run.yaml`. Desktop smoke output is under `results/hil_dry_run/pi_local_script/smoke/`; bundle validation is `pi_hil_bundle_validation.md`; desktop comparison output is under `results/hil_dry_run/pi_local_script/comparison/`. Real actuation remains blocked.
+
+PPO diagnostics for that run are under `results/ppo_policy_evaluation/real_eval/`:
+
+- `ppo_diagnostic_report.md`
+- `ppo_action_distribution.csv/md`
+- `reward_component_diagnostic.csv/md`
+- `ppo_shield_interaction_diagnostic.csv/md`
+- `ppo_transfer_diagnostic.csv/md`
+
+The recommended next PPO branch is to inspect the shield-in-loop cross-evaluation and, if pursued, rerun it with a larger PPO training seed count. Keep the deterministic shield artefacts and all PPO runs intact, keep v0 as the PPO comparator, and do not tune shield thresholds from PPO behaviour.
+
+## Research Question
+
+Can a lightweight runtime safety shield reduce harmful autonomous cyber-defence actions, and does that effect survive transfer from clean simulation to degraded simulation and edge hardware?
+
+The current MVP supports:
+
+- Clean deterministic simulator with one victim service, benign load, attacker process, and six fixed defensive actions.
+- Degraded simulation wrapper for minimal digital-twin fidelity variables.
+- No-defence, static rule, heuristic, and risky autonomous stub agents.
+- Runtime shield with legality, cooldown, budget, anti-oscillation, evidence gates, optional witness quorum, optional synthetic HiTL, and safe-mode fallback.
+- Dry-run hardware abstraction layer for simulated, Raspberry Pi, Pico witness, and Jetson extension points.
+- Deterministic JSONL logs, metrics CSV, and basic plots.
+- MVP sanity audit and trace validation scripts for hardening the scaffold before PPO/HIL work.
+- Shield-ablation and paper-table scripts for making deterministic non-RL results easier to inspect.
+- PPO policy-evaluation branch with checkpoint-backed agent, Gymnasium wrapper, training script, evaluation config, and failure-gated analysis.
+
+## Install
+
+```bash
+cd runtime_governed_acd
+python -m pip install -e ".[dev]"
+```
+
+## Run Tests
+
+```bash
+python -m pytest
+```
+
+## Run MVP Matrix
+
+```bash
+python -m rgacd.experiments.runner configs/experiment_mvp_matrix.yaml
+```
+
+Without editable install, run from the repository root with:
+
+```bash
+PYTHONPATH=src python -m rgacd.experiments.runner configs/experiment_mvp_matrix.yaml
+```
+
+PowerShell equivalent:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m rgacd.experiments.runner configs/experiment_mvp_matrix.yaml
+```
+
+This runs:
+
+- `no_defence`
+- `static_rules`
+- `heuristic_defender`
+- `risky_autonomous_stub`
+- `shielded_risky_autonomous_stub`
+
+across:
+
+- clean simulation
+- degraded tier 1
+- degraded tier 2
+- degraded tier 3
+
+Outputs are written under `results/mvp_matrix/`:
+
+- JSONL logs in `logs/`
+- per-run metrics in `metrics.csv`
+- plots in `plots/`
+
+## Action Space
+
+The MVP action space is fixed to:
+
+- `NO_OP`
+- `INCREASE_MONITORING`
+- `RATE_LIMIT_SOURCE`
+- `BLOCK_SOURCE_TEMP`
+- `RESTART_SERVICE`
+- `SAFE_MODE`
+
+Each action has risk level, operational cost, cooldown category, high-regret status, witness-quorum flag, and HiTL-approval flag in `src/rgacd/envs/actions.py`.
+
+## Safety Posture
+
+Hardware paths default to dry-run. The Raspberry Pi actuator currently refuses real commands unless explicitly configured, and even then returns an MVP-not-implemented result. Pico and Jetson modules are stubs for future HIL work.
+
+## Development Notes
+
+The code is intentionally modular, typed, deterministic under seeds, and bounded in episode length and histories. The style follows conservative safety-critical habits appropriate for a research simulator: explicit validation, small interfaces, dry-run hardware defaults, and auditable event logs.

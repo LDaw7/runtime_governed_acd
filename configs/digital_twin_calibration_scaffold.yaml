@@ -1,0 +1,30 @@
+calibration_name: minimal_lifecycle_timing_calibration_scaffold
+local_lifecycle_summary: results/lifecycle_timing/lifecycle_timing_summary.json
+pi_lifecycle_summary: results/pi_lifecycle_timing/lifecycle_timing_summary.json
+output_dir: results/digital_twin_calibration_scaffold/
+
+calibration_variables:
+  - guard_eval_duration_ms
+  - blocked_command_duration_ms
+  - marker_create_duration_ms
+  - marker_touch_duration_ms
+  - marker_delete_duration_ms
+  - dummy_start_to_running_ms
+  - dummy_stop_to_stopped_ms
+  - dummy_restart_duration_ms
+  - dummy_cleanup_duration_ms
+  - lifecycle_completion_rate
+  - timeout_rate
+  - orphan_rate
+  - real_actuation_true_count
+
+required_pi_evidence:
+  - pi_local_parity_suite
+  - pi_lifecycle_timing_summary
+
+claim_boundary:
+  calibration_complete: false
+  pi_evidence_required: true
+  pi_evidence_scope: blocked_default_parity_timing_only
+  real_hil_actuation_required: false_for_this_scaffold
+  no_completed_calibration_claimed: true

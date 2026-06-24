@@ -1,0 +1,53 @@
+analysis:
+  name: post_mvp_recovery_fallback_pressure_trace_review
+  status: derived_analysis_only
+  result_dir: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix
+  output_dir: results/post_mvp_exposure_neutral_shield/stage2_recovery_fallback_trace_review
+  metrics_csv: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix/metrics.csv
+  logs_dir: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix/logs
+  stage2_summary: results/post_mvp_exposure_neutral_shield/stage2_confirmation_matrix/stage2_confirmation_matrix_summary.json
+  mechanism_diagnosis: results/post_mvp_exposure_neutral_shield/stage2_exposure_positive_mechanism_diagnosis/exposure_positive_mechanism_diagnosis.json
+  focus_cells:
+    - environment: degraded_tier2
+      agent: heuristic_defender
+      reason: exposure_positive_candidate_low_low
+    - environment: degraded_tier3
+      agent: risky_autonomous_stub
+      reason: exposure_positive_candidate_low_low
+  comparator_variant: v0_low_low_comparator
+  primary_variant: candidate_low_low_tier_a_anchor
+  contrast_variants:
+    - v1_low_low_anchor
+    - candidate_low_low_tier_a_anchor
+    - candidate_low_low_cooldown_mid
+    - candidate_low_low_containment_relief
+    - candidate_low_low_recovery_relief
+  pressure_review:
+    seed_level: true
+    pressure_terms:
+      - budget_recovery_exhausted
+      - budget_fallback_exhausted
+      - cooldown_recovery_active
+      - cooldown_fallback_active
+      - final_recovery_actions
+      - final_no_op_actions
+    decision_rule: >
+      A seed is pressure-aligned when candidate exposure delta is positive and
+      recovery/fallback pressure or recovery/no-op substitution rises relative
+      to v0 low/low.
+  claim_boundary:
+    post_mvp: true
+    derived_from_existing_stage2_outputs: true
+    new_simulation_run: false
+    no_pi: true
+    real_hil: false
+    fixture_implementation: false
+    ppo_retraining: false
+    quorum: false
+    pico_execution: false
+    pico_shadow_witness: false
+    pico_quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    new_superiority_claim: false

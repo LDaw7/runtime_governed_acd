@@ -1,0 +1,67 @@
+order5b_schedule_matched_replay:
+  status: reviewed_implementation_and_matrix_execution_authorized
+  execution:
+    implementation_authorized: true
+    matrix_execution_authorized: true
+    development_only: false
+    hardware_execution: false
+  matrix:
+    public_arm: public_belief
+    replay_arm: seed_permuted_replay
+    defenders: [heuristic_defender, risky_autonomous_stub]
+    degraded_tiers: [2, 3]
+    shield_variants:
+      - candidate_low_low_tier_a_anchor
+      - stage4_coverage_continuity_guard
+      - stage4_coverage_continuity_guard_v2_decoupled
+    horizon_steps: 60
+    attack_start_step: 6
+    reference_seeds: [191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205]
+    heldout_seeds: [206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220]
+    reference_cyclic_successor:
+      191: 192
+      192: 193
+      193: 194
+      194: 195
+      195: 196
+      196: 197
+      197: 198
+      198: 199
+      199: 200
+      200: 201
+      201: 202
+      202: 203
+      203: 204
+      204: 205
+      205: 191
+    heldout_cyclic_successor:
+      206: 207
+      207: 208
+      208: 209
+      209: 210
+      210: 211
+      211: 212
+      212: 213
+      213: 214
+      214: 215
+      215: 216
+      216: 217
+      217: 218
+      218: 219
+      219: 220
+      220: 206
+  metrics:
+    primary: security.attack_success_rate
+    secondary: security.exposure_duration
+    context: latency.delayed_high_regret_effects
+    material_public_minus_replay_attack_success: 0.05
+    material_public_minus_replay_exposure: 1.0
+  claim_boundary:
+    post_mvp: true
+    deterministic_simulation_only: true
+    replay_has_no_current_public_observation: true
+    learning_attacker_claim: false
+    frozen_paper_claim: false
+    hardware_execution: false
+    shield_changed: false
+    metric_changed: false

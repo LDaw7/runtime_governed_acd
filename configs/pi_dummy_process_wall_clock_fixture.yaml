@@ -1,0 +1,20 @@
+# Opt-in executor config for the approved Pi dummy-process wall-clock fixture.
+# This is the ONLY config that enables real (bounded) process lifecycle actuation,
+# and only if the approval is structurally valid AND the target hash matches.
+pi_dummy_process_wall_clock_fixture:
+  fixture_enabled: true
+  approval_required: true
+  approval_file: docs/PI_DUMMY_PROCESS_WALL_CLOCK_APPROVAL.md
+  approval_template: docs/PI_DUMMY_PROCESS_WALL_CLOCK_APPROVAL_TEMPLATE.md
+  target_path: scripts/dummy_sandbox_process.py
+  target_sha256: 160a17397aef6e43140eb4fc432ea447154e0169d5b4b47725f95e3ff00f146f
+  sandbox_root: results/pi_dummy_process_wall_clock_fixture/sandbox
+  output_dir: results/pi_dummy_process_wall_clock_fixture
+  samples: 5
+  dummy_duration_seconds: 1.0
+  dummy_heartbeat_interval_seconds: 0.05
+  dwell_seconds: 0.1
+  operation_timeout_seconds: 30
+  max_run_duration_seconds: 120
+  max_process_count: 1
+  real_actuation: false

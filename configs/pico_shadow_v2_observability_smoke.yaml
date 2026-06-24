@@ -1,0 +1,34 @@
+# Pico shadow v2 observability — no-device paired smoke (stage I2).
+#
+# Authorized no-device smoke: synthetic witness votes, NO serial/device query.
+# This is a smoke-harness config consumed by scripts/run_pico_shadow_v2_smoke.py,
+# NOT a run_experiment runner config (it has no `experiment` key). It pairs a
+# control run (no shadow) against a shadow run (host-monotonic shadow witnesses)
+# and asserts zero software-lifecycle drift. The standalone witness-inventory and
+# the bounded matrix config remain gated/absent; a physical device query is a
+# separate later decision.
+pico_shadow_v2_smoke:
+  name: pico_shadow_v2_observability_smoke
+  description: No-device paired control/shadow smoke (synthetic votes) proving zero-drift noninterference through the runner.
+  device_execution: false
+  synthetic_votes: true
+  output_dir: results/pico_shadow_v2_observability_smoke
+  environment:
+    name: clean_simulation
+    episode_length: 6
+    attack_start_step: 99
+  agent: no_defence
+  shield_variant: no_shield
+  seeds: [1, 2, 3, 4, 5]
+  max_steps: 6
+  query_command: QUERY
+  synthetic_vote_profile: core_safe_noisy_unsafe
+  pico_shadow_v2_witness_inventory:
+    dry_run: true
+    shadow_only: true
+    discovery_allowed: false
+    witnesses:
+      - {role: heartbeat, node_id: pico_heartbeat_01, port: /dev/serial/by-id/heartbeat}
+      - {role: service_health, node_id: pico_service_01, port: /dev/serial/by-id/service_health}
+      - {role: action_rate, node_id: pico_action_rate_01, port: /dev/serial/by-id/action_rate}
+      - {role: noisy_witness, node_id: pico_noisy_01, port: /dev/serial/by-id/noisy_witness}

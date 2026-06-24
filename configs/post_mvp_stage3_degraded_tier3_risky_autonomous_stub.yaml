@@ -1,0 +1,280 @@
+experiment:
+  name: post_mvp_stage3_degraded_tier3_risky_autonomous_stub
+  status: converted_not_executed_post_mvp_simulation_only
+  output_dir: results/post_mvp_exposure_neutral_shield/stage3_micro_perturbation_matrix/degraded_tier3_risky_autonomous_stub
+  seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+  episodes_per_seed: 1
+  max_steps: 60
+  pico_shadow_witness_enabled: false
+  pico_shadow_witness_fault_profiles_enabled: false
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_degraded_tier3.yaml
+  stage3_conversion:
+    design_source: configs/post_mvp_stage3_micro_perturbation_design.yaml
+    review_source: docs/POST_MVP_STAGE3_CONVERSION_EXECUTION_REVIEW.md
+    focus_cell:
+      environment: degraded_tier3
+      agent: risky_autonomous_stub
+    planned_episode_count: 240
+    companion_config: configs/post_mvp_stage3_degraded_tier2_heuristic_defender.yaml
+    combined_planned_episode_count: 480
+    execution_allowed_now: false
+    run_status: not_executed
+    output_must_be_absent_before_run: true
+  claim_boundary:
+    post_mvp: true
+    simulation_only_config: true
+    execution_performed: false
+    no_pi: true
+    real_hil: false
+    fixture_implementation: false
+    ppo_retraining: false
+    quorum: false
+    pico_execution: false
+    pico_shadow_witness: false
+    pico_quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    source_level_shield_behavior_changed: false
+    action_space_changed: false
+    maxrl_implementation: false
+    jetson_implementation: false
+    new_superiority_claim: false
+    frozen_paper_claim: false
+  matrix_notes:
+    purpose: >
+      Future post-MVP Stage 3 per-cell simulation config for the degraded tier 3 /
+      risky autonomous stub focus cell only. Do not run until pre-execution gate is
+      satisfied and explicit execution approval is given.
+    scope: >
+      Runner-compatible converted config using existing runner semantics and
+      existing shield override machinery only.
+    stop_condition: >
+      Do not run if approval files appear, if the companion config is missing,
+      if the Stage 3 output root already exists unexpectedly, or if this config
+      is treated as frozen-MVP evidence.
+  shield_variants:
+    - name: v0_low_low_comparator
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      sensitivity_metadata:
+        structural_variant: v0_coarse_budget
+        budget_level: low
+        cooldown_level: low
+        stage3_role: low_low_v0_comparator
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 1
+        high_regret_cooldown_steps: 1
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v1_low_low_anchor
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets.yaml
+      sensitivity_metadata:
+        structural_variant: v1_action_class_budgets
+        budget_level: low
+        cooldown_level: low
+        stage3_role: v1_low_low_anchor
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_low_low_tier_a_anchor
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: low
+        stage3_role: candidate_low_low_anchor
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_recovery_cooldown_relief
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: recovery_relief
+        stage3_role: recovery_cooldown_micro_perturbation
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 1
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_fallback_cooldown_relief
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: fallback_relief
+        stage3_role: fallback_cooldown_micro_perturbation
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 2
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_recovery_fallback_cooldown_relief
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: low
+        cooldown_level: recovery_fallback_relief
+        stage3_role: paired_cooldown_micro_perturbation
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 1
+          fallback: 2
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_fallback_budget_relief
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: fallback_relief
+        cooldown_level: low
+        stage3_role: fallback_budget_micro_perturbation
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 2
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_fallback_budget_cooldown_relief
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      sensitivity_metadata:
+        structural_variant: candidate_v1_v5a
+        budget_level: fallback_relief
+        cooldown_level: fallback_relief
+        stage3_role: fallback_budget_cooldown_micro_perturbation
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 2
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 2
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false

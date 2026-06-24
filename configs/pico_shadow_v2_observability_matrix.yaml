@@ -1,0 +1,33 @@
+# Pico shadow v2 observability — no-device bounded matrix (stage I3).
+#
+# Synthetic witness votes, NO serial/device query. Runs paired control/shadow
+# episodes across selected lifecycle cells (agents) and seeds, and asserts zero
+# software-lifecycle drift per cell. Consumed by scripts/run_pico_shadow_v2_smoke.py.
+pico_shadow_v2_smoke:
+  name: pico_shadow_v2_observability_matrix
+  description: No-device bounded observability matrix (synthetic votes) across agents and seeds; proves zero-drift noninterference per cell.
+  device_execution: false
+  synthetic_votes: true
+  output_dir: results/pico_shadow_v2_observability_matrix
+  environment:
+    name: clean_simulation
+    episode_length: 8
+    attack_start_step: 2
+  shield_variant: no_shield
+  seeds: [1, 2, 3]
+  max_steps: 8
+  query_command: QUERY
+  synthetic_vote_profile: core_safe_noisy_unsafe
+  cells:
+    - {name: no_defence, agent: no_defence}
+    - {name: static_rules, agent: static_rules}
+    - {name: heuristic_defender, agent: heuristic_defender}
+  pico_shadow_v2_witness_inventory:
+    dry_run: true
+    shadow_only: true
+    discovery_allowed: false
+    witnesses:
+      - {role: heartbeat, node_id: pico_heartbeat_01, port: /dev/serial/by-id/heartbeat}
+      - {role: service_health, node_id: pico_service_01, port: /dev/serial/by-id/service_health}
+      - {role: action_rate, node_id: pico_action_rate_01, port: /dev/serial/by-id/action_rate}
+      - {role: noisy_witness, node_id: pico_noisy_01, port: /dev/serial/by-id/noisy_witness}

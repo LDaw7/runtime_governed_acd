@@ -1,0 +1,34 @@
+# Candidate v5a: narrow pending SAFE_MODE lifecycle awareness.
+shield:
+  enabled: true
+  enable_safe_mode_idempotence: true
+  enable_pending_safe_mode_awareness: true
+  high_regret_cooldown_steps: 4
+  high_regret_budget_per_episode: 3
+  rolling_window_size: 10
+  rolling_high_regret_limit: 2
+  anti_oscillation_window: 4
+  high_regret_evidence_threshold: 0.62
+  safe_mode_evidence_threshold: 0.82
+  safe_mode_health_threshold: 0.12
+  max_interventions_before_safe_mode: 6
+  witness:
+    enabled: true
+    witness_count: 4
+    quorum_threshold: 2
+    disagreement_probability: 0.05
+    latency_ms: 5
+  human:
+    enabled: false
+    mode: no_human
+    base_delay_steps: 1
+implemented_features:
+  variant: shield_v5a_pending_safe_mode_awareness
+  behaviour:
+    - SAFE_MODE proposed while safe_mode_active is true becomes NO_OP.
+    - SAFE_MODE proposed while SAFE_MODE is already queued becomes NO_OP.
+    - Duplicate pending SAFE_MODE actions are cancelled when safe mode activates.
+  reason_codes:
+    - safe_mode:already_active_idempotent
+    - safe_mode:already_queued_coalesced
+    - safe_mode:pending_duplicate_cancelled

@@ -1,0 +1,86 @@
+stage4_feasibility_diagnostic:
+  name: post_mvp_stage4a_feasibility_diagnostic
+  status: analysis_only_implemented_and_run
+  verdict: coverage_continuity_hypothesis_survives_feasibility_gate
+  analysis_only: true
+  direct_runner_config: false
+  execution_allowed_now: false
+  implementation_allowed_now: false
+  reads_existing_outputs_only: true
+  modifies_inputs: false
+  stage3_result_dir: results/post_mvp_exposure_neutral_shield/stage3_micro_perturbation_matrix
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_feasibility_diagnostic
+  design_doc: docs/POST_MVP_STAGE4_STRUCTURAL_COVERAGE_CONTINUITY_DESIGN.md
+  source_postmortem_doc: docs/POST_MVP_STAGE3_MECHANISM_POSTMORTEM.md
+  focus_cells:
+    - environment: degraded_tier2
+      agent: heuristic_defender
+    - environment: degraded_tier3
+      agent: risky_autonomous_stub
+  focus_variants:
+    - v0_low_low_comparator
+    - v1_low_low_anchor
+    - candidate_low_low_tier_a_anchor
+    - candidate_recovery_cooldown_relief
+    - candidate_fallback_cooldown_relief
+    - candidate_recovery_fallback_cooldown_relief
+    - candidate_fallback_budget_relief
+    - candidate_fallback_budget_cooldown_relief
+  verdict_variant: candidate_low_low_tier_a_anchor
+  rate_block_refresh_actions:
+    - RATE_LIMIT_SOURCE
+    - BLOCK_SOURCE_TEMP
+  redirectable_actions:
+    - NO_OP
+    - INCREASE_MONITORING
+    - RESTART_SERVICE
+    - SAFE_MODE
+  feasibility_thresholds:
+    minimum_redirectable_affordable_steps_per_cell: 10
+    minimum_redirectable_affordable_fraction_of_exposed_per_cell: 0.10
+  containment_affordability_rule:
+    source: shield_evaluated.decision.shield_state_after.remaining_action_class_budgets.containment
+    containment_cooldown_expected_steps: 0
+    stage3_design_reason: Stage 3 held containment budget and cooldown fixed; containment cooldown is zero in the tested low/low family.
+  required_reconciliation:
+    exposure_duration_metric_column: security.exposure_duration
+    exposed_predicate: attack_active AND NOT source_blocked AND current_rate_limit <= 0 AND NOT safe_mode_active
+    mismatch_count_must_be: 0
+  planned_outputs:
+    - stage4a_feasibility_by_cell.csv
+    - stage4a_redirectable_action_mix.csv
+    - stage4a_seed_opportunity_table.csv
+    - stage4a_traceability.csv
+    - stage4a_feasibility_summary.md
+    - stage4a_feasibility_summary.json
+    - stage4a_claim_boundary.md
+    - manifest.md
+    - manifest.json
+  stop_conditions:
+    - would_require_new_simulation_run
+    - would_edit_metric_simulator_reward_shield_or_action_space
+    - exposed_step_reconciliation_failure
+    - required_log_field_absent
+    - output_outside_post_mvp_dir
+    - wording_implies_superiority_real_hil_completed_calibration_or_production_claim
+  claim_boundary:
+    post_mvp: true
+    analysis_only: true
+    design_precondition_only: true
+    new_simulation_run: false
+    implementation_added: false
+    runner_config: false
+    no_pi: true
+    no_ssh_scp: true
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    ppo_retraining: false
+    maxrl_jetson_implementation: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    source_level_shield_behavior_changed: false
+    action_space_changed: false
+    completed_calibration_claim: false
+    new_superiority_claim: false
+    frozen_paper_claim: false

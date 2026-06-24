@@ -1,0 +1,142 @@
+experiment:
+  name: post_mvp_stage4_v2_confirmation_matrix
+  status: post_mvp_simulation_only_stage4_v2_confirmation
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_v2_confirmation_matrix
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
+  episodes_per_seed: 1
+  max_steps: 60
+  pico_shadow_witness_enabled: false
+  pico_shadow_witness_fault_profiles_enabled: false
+  agents:
+    - heuristic_defender
+    - risky_autonomous_stub
+  environments:
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  stage4_v2_confirmation:
+    plan_config: configs/post_mvp_stage4_v2_confirmation_and_ppo_plan.yaml
+    implementation_plan: docs/POST_MVP_STAGE4_V2_CONFIRMATION_AND_PPO_IMPLEMENTATION_PLAN.md
+    accepted_baseline_result_dir: results/post_mvp_exposure_neutral_shield/stage4_budget_aware_guard_v2_matrix
+    expected_cells: 6
+    expected_episode_count: 3000
+    fixed_refresh_cap: 3
+    deterministic_seed_set: 1-100
+    held_out_seed_set: 31-100
+  claim_boundary:
+    post_mvp: true
+    simulation_only_config: true
+    opt_in_coverage_continuity_guard_variant: true
+    default_off_existing_variants: true
+    real_hil: false
+    ppo_retraining: false
+    pico_execution: false
+    pico_quorum: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    metric_changed: false
+    frozen_paper_claim: false
+    exposure_neutrality_claim: false
+    universal_superiority_claim: false
+    statistical_proof_claim: false
+    cross_cell_generality_claim: false
+  shield_variants:
+    - name: v0_low_low_comparator
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        high_regret_budget_per_episode: 1
+        high_regret_cooldown_steps: 1
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: v1_low_low_anchor
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: candidate_low_low_tier_a_anchor
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: stage4_coverage_continuity_guard
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        enable_coverage_continuity_guard: true
+        coverage_continuity_lapse_horizon: 1
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: stage4_coverage_continuity_guard_v2_decoupled
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        enable_coverage_continuity_guard: true
+        coverage_continuity_lapse_horizon: 1
+        coverage_continuity_use_separate_refresh_budget: true
+        coverage_continuity_max_refreshes_per_episode: 3
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false

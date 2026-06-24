@@ -1,0 +1,15 @@
+experiment:
+  name: shielded_risky_stub_ladder
+  output_dir: results/shielded_risky_stub_ladder
+  seeds: [1, 2, 3]
+  episodes_per_seed: 1
+  max_steps: 60
+  agents: [risky_autonomous_stub]
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_config: shield_default.yaml
+  shield_enabled: true
+

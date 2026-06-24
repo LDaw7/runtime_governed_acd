@@ -1,0 +1,276 @@
+{
+  "current_status": {
+    "verdict": "feasible as publishable MVP with strict scope control",
+    "real_hil_actuation": "blocked",
+    "approval_file": "absent",
+    "readiness_gate_verdict": "READY_FOR_DRY_RUN_ONLY",
+    "pico_votes": "shadow_only",
+    "quorum_enforcement": "not_implemented",
+    "snapshot_status": "deferred_by_user_instruction"
+  },
+  "completed_stages": [
+    {
+      "name": "deterministic_shield_simulation",
+      "evidence_type": "simulation",
+      "claim_boundary": "deterministic simulator trade-offs only"
+    },
+    {
+      "name": "ppo_shield_in_loop_simulation",
+      "evidence_type": "simulation",
+      "claim_boundary": "PPO/shield interaction in simulation only"
+    },
+    {
+      "name": "hil_dry_run_actuator_bridge",
+      "evidence_type": "dry_run",
+      "claim_boundary": "command lifecycle instrumentation only"
+    },
+    {
+      "name": "pi_local_dry_run_runner",
+      "evidence_type": "dry_run_packaging",
+      "claim_boundary": "no real Pi actuation"
+    },
+    {
+      "name": "pico_serial_dry_run_discovery_query",
+      "evidence_type": "serial_telemetry",
+      "claim_boundary": "Pico telemetry only"
+    },
+    {
+      "name": "pico_shadow_witness_integration",
+      "evidence_type": "dry_run_hardware_observability",
+      "claim_boundary": "votes do not affect decisions"
+    },
+    {
+      "name": "pico_shadow_witness_fault_profiles",
+      "evidence_type": "controlled_dry_run_fault_injection",
+      "claim_boundary": "observability and validation under non-all-SAFE outcomes"
+    },
+    {
+      "name": "hil_readiness_gate",
+      "evidence_type": "pre_actuation_audit",
+      "claim_boundary": "does not permit real HIL"
+    },
+    {
+      "name": "real_hil_design_memo",
+      "evidence_type": "governance_design",
+      "claim_boundary": "documentation only"
+    },
+    {
+      "name": "guarded_noop_backend",
+      "evidence_type": "guard_lifecycle",
+      "claim_boundary": "no state-changing actuation"
+    },
+    {
+      "name": "local_sandbox_marker_backend",
+      "evidence_type": "bounded_filesystem_lifecycle",
+      "claim_boundary": "project-owned sandbox files only"
+    },
+    {
+      "name": "dummy_process_sandbox_design",
+      "evidence_type": "governance_design",
+      "claim_boundary": "pre-implementation design"
+    },
+    {
+      "name": "local_dummy_process_backend",
+      "evidence_type": "bounded_process_lifecycle",
+      "claim_boundary": "one project-owned dummy process in sandbox fixture only"
+    },
+    {
+      "name": "local_sandbox_actuation_ladder_summary",
+      "evidence_type": "consolidated_audit",
+      "claim_boundary": "not real HIL actuation evidence"
+    },
+    {
+      "name": "approval_file_parser_enforcer",
+      "evidence_type": "governance_readiness",
+      "claim_boundary": "missing approval remains blocked; valid future approval means separate review only"
+    },
+    {
+      "name": "pi_local_parity_suite",
+      "evidence_type": "local_packaging",
+      "claim_boundary": "blocked/default Pi parity passed with no fixtures, no Pico/quorum, no marker files, no process starts, and no real actuation"
+    },
+    {
+      "name": "pi_local_parity_readiness_profile",
+      "evidence_type": "governance_readiness",
+      "claim_boundary": "blocked/default Pi parity readiness only; not full HIL readiness and not real-HIL approval"
+    },
+    {
+      "name": "lifecycle_timing_analysis",
+      "evidence_type": "desktop_and_partial_pi_timing_analysis",
+      "claim_boundary": "desktop/local baseline plus blocked/default Pi timing only; no fixture-on-Pi or real-HIL timing"
+    },
+    {
+      "name": "digital_twin_calibration_scaffold",
+      "evidence_type": "analysis_planning_scaffold",
+      "claim_boundary": "calibration variables and transfer-error machinery only; calibration incomplete and no simulator config changes"
+    },
+    {
+      "name": "publishable_mvp_evidence_pack",
+      "evidence_type": "reporting_synthesis",
+      "claim_boundary": "organises existing evidence only; no new Pi, real-HIL, calibrated-digital-twin, or Pico quorum evidence"
+    },
+    {
+      "name": "research_inspirations_and_positioning",
+      "evidence_type": "positioning_governance_documentation",
+      "claim_boundary": "maps research inspirations and non-claims only; MaxRL, Pico quorum control, real HIL, calibrated digital twin, production IDS, OT deployment, and HiTL are not implemented"
+    }
+  ],
+  "next_mvp_steps": [
+    {
+      "step": 1,
+      "name": "readiness_gate_local_sandbox_ladder_extension",
+      "status": "complete_in_current_repository",
+      "difficulty": "medium",
+      "blocker_status": "none",
+      "claim_enabled": "local sandbox evidence is machine-audited",
+      "claim_not_enabled": "real HIL approval"
+    },
+    {
+      "step": 2,
+      "name": "approval_file_parser_enforcer",
+      "status": "complete_in_current_repository",
+      "difficulty": "medium",
+      "blocker_status": "none",
+      "claim_enabled": "approval ambiguity is blocked",
+      "claim_not_enabled": "permission to run real HIL"
+    },
+    {
+      "step": 3,
+      "name": "pi_local_default_parity_package",
+      "status": "passed_blocked_default_on_pi",
+      "difficulty": "medium",
+      "blocker_status": "none_for_blocked_default_parity",
+      "claim_enabled": "blocked default paths passed on Pi without fixtures or real actuation",
+      "claim_not_enabled": "Pi actuation or real HIL"
+    },
+    {
+      "step": 4,
+      "name": "approved_pi_local_dummy_process_fixture",
+      "status": "not_implemented",
+      "difficulty": "high",
+      "blocker_status": "safety",
+      "claim_enabled": "Pi-local sandbox process lifecycle",
+      "claim_not_enabled": "service/network/security HIL"
+    },
+    {
+      "step": 5,
+      "name": "desktop_vs_pi_timing_analysis",
+      "status": "partial_blocked_default_pi_comparison_complete",
+      "difficulty": "medium",
+      "blocker_status": "none_for_blocked_default_common_backends",
+      "claim_enabled": "desktop and blocked/default Pi lifecycle timing comparison for common backends",
+      "claim_not_enabled": "Pi fixture timing or digital twin fidelity"
+    },
+    {
+      "step": 6,
+      "name": "degraded_sim_timing_calibration",
+      "status": "scaffold_implemented_calibration_incomplete_with_partial_pi_timing",
+      "difficulty": "high",
+      "blocker_status": "methodological_review_required_before_parameter_changes",
+      "claim_enabled": "calibration variables and partial transfer-error machinery are defined",
+      "claim_not_enabled": "completed simulator calibration or full OT digital twin"
+    },
+    {
+      "step": 7,
+      "name": "ppo_and_deterministic_calibrated_reevaluation",
+      "status": "not_implemented",
+      "difficulty": "medium",
+      "blocker_status": "depends_on_calibration",
+      "claim_enabled": "simulation robustness under calibrated timing",
+      "claim_not_enabled": "hardware policy safety"
+    },
+    {
+      "step": 8,
+      "name": "paper_style_synthesis",
+      "status": "evidence_pack_scaffold_complete",
+      "difficulty": "medium",
+      "blocker_status": "pi_parity_and_pi_timing_missing",
+      "claim_enabled": "bounded publishable MVP framing with explicit missing evidence",
+      "claim_not_enabled": "production or OT deployment validity"
+    }
+  ],
+  "long_term_steps": [
+    {
+      "name": "local_service_like_target_hil",
+      "risk": "high",
+      "mvp_scope": "defer"
+    },
+    {
+      "name": "isolated_network_security_hil",
+      "risk": "very_high",
+      "mvp_scope": "defer"
+    },
+    {
+      "name": "pico_quorum_control",
+      "risk": "high",
+      "mvp_scope": "defer"
+    },
+    {
+      "name": "ppo_to_hil_comparison",
+      "risk": "high",
+      "mvp_scope": "defer_until_calibration"
+    },
+    {
+      "name": "minimal_digital_twin_fidelity_ablation",
+      "risk": "medium",
+      "mvp_scope": "possible_after_timing_traces"
+    },
+    {
+      "name": "hitl_extension",
+      "risk": "high",
+      "mvp_scope": "defer"
+    },
+    {
+      "name": "paper_packaging",
+      "risk": "medium",
+      "mvp_scope": "include"
+    }
+  ],
+  "blockers": [
+    {
+      "name": "real_hil_approval_missing",
+      "type": "safety",
+      "status": "expected_blocker"
+    },
+    {
+      "name": "pi_lifecycle_timing_missing",
+      "type": "technical",
+      "status": "resolved_for_blocked_default_parity_only"
+    },
+    {
+      "name": "hardware_timing_not_calibrated",
+      "type": "methodological",
+      "status": "future_work"
+    },
+    {
+      "name": "network_security_hil_not_isolated_or_approved",
+      "type": "safety",
+      "status": "defer"
+    },
+    {
+      "name": "pico_quorum_control_not_designed",
+      "type": "methodological",
+      "status": "defer"
+    }
+  ],
+  "risks": [
+    "overclaiming_local_sandbox_as_real_hil",
+    "skipping_approval_parser",
+    "pi_environment_drift",
+    "orphan_processes",
+    "trace_validation_gaps",
+    "readiness_gate_false_confidence",
+    "unsafe_command_scanner_false_negatives",
+    "no_git_snapshot_provenance_weakness",
+    "ppo_results_swamping_systems_contribution",
+    "digital_twin_calibration_becoming_too_broad",
+    "pico_quorum_common_mode_false_confidence",
+    "hitl_ethics_irb_problem",
+    "network_hil_touching_real_network"
+  ],
+  "recommended_next_step": {
+    "critical_path_step": "review_partial_desktop_vs_pi_timing_deltas",
+    "current_repository_status": "pi_local_parity_passed_blocked_default_on_pi_desktop_and_partial_pi_lifecycle_timing_available_calibration_scaffold_incomplete_publishable_mvp_pack_generated_and_research_positioning_doc_added",
+    "next_new_implementation_step": "separate_calibration_proposal_only_if_timing_review_justifies_it"
+  }
+}

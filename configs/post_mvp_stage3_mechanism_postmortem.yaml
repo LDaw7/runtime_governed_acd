@@ -1,0 +1,106 @@
+stage3_mechanism_postmortem:
+  name: post_mvp_stage3_mechanism_postmortem
+  status: analysis_only_implemented_and_run
+  verdict: metric_semantics_and_scoped_structural
+  exposed_step_reconciliation_mismatches: 0
+  analysis_only: true
+  direct_runner_config: false
+  execution_allowed_now: false
+  reads_existing_outputs_only: true
+  modifies_inputs: false
+  output_dir: results/post_mvp_exposure_neutral_shield/stage3_mechanism_postmortem
+  purpose: >
+    Derived-analysis-only postmortem over existing Stage 3 logs/metrics to
+    explain why reduced recovery/fallback pressure did not reduce contested
+    exposure. Plan-only until the analysis module is implemented and explicitly
+    run as a separate step.
+  inputs:
+    stage3_matrix_dir: results/post_mvp_exposure_neutral_shield/stage3_micro_perturbation_matrix
+    stage3_results_doc: docs/POST_MVP_STAGE3_MICRO_PERTURBATION_RESULTS.md
+    mechanism_diagnosis_doc: docs/POST_MVP_EXPOSURE_POSITIVE_MECHANISM_DIAGNOSIS.md
+    recovery_fallback_trace_doc: docs/POST_MVP_RECOVERY_FALLBACK_PRESSURE_TRACE_REVIEW.md
+    expected_log_count: 480
+  focus_cells:
+    - environment: degraded_tier2
+      agent: heuristic_defender
+    - environment: degraded_tier3
+      agent: risky_autonomous_stub
+  exposure_predicate:
+    description: >
+      exposure_step <=> attack_active AND NOT source_blocked AND
+      current_rate_limit <= 0 AND NOT safe_mode_active
+    source: src/rgacd/analysis/metrics.py
+    reconciliation_required: true
+  log_events_to_inspect:
+    - state_observed
+    - action_executed
+    - shield_evaluated
+    - action_queued
+    - action_effect_applied
+    - action_failed
+  planned_metrics:
+    - exposure_coverage_decomposition
+    - exposed_step_executed_action_histogram
+    - coverage_persistence_steps_remaining
+    - recovery_orthogonality
+    - queue_delay_alignment
+    - failed_coverage_at_attack_active_steps
+    - perturbation_exposure_attribution_vs_candidate_anchor
+    - seed_level_exposure_concentration
+    - tier2_vs_tier3_contrast
+  planned_outputs:
+    - stage3_exposure_coverage_decomposition.csv
+    - stage3_exposed_step_action_mix.csv
+    - stage3_coverage_persistence.csv
+    - stage3_recovery_orthogonality.csv
+    - stage3_queue_delay_alignment.csv
+    - stage3_perturbation_exposure_attribution.csv
+    - stage3_seed_exposure_concentration.csv
+    - stage3_tier2_vs_tier3_contrast.csv
+    - stage3_mechanism_postmortem_summary.md
+    - stage3_mechanism_postmortem_summary.json
+    - stage3_metric_traceability.csv
+    - stage3_claim_boundary.md
+    - manifest.md
+    - manifest.json
+  decision_criteria:
+    outcome_a_metric_semantics: >
+      Exposed steps explained by absent block/rate-limit coverage; recovery
+      orthogonal; fallback-budget relief shifts budget->cooldown without coverage
+      gain. Route: metric-semantics write-up plus one scoped structural-coverage
+      hypothesis; no further parameter micro-perturbation.
+    outcome_b_substitution_path: >
+      Fallback-budget relief crowds out block/rate-limit coverage. Route:
+      structural variant that preserves coverage while relieving fallback.
+    outcome_c_tier_divergent: >
+      Tier2 and tier3 fail for different reasons. Route: separate per-cell
+      treatment; no single Stage 4 variant.
+    outcome_d_seed_noise: >
+      Exposure deltas seed-concentrated with no stable decomposition. Route:
+      stop/pivot the exposure-neutral parameter line; document trade-off or pivot
+      to delayed-high-regret lifecycle audit.
+  stop_conditions:
+    - would_require_new_episode_run
+    - would_edit_exposure_metric_or_simulator_or_shield
+    - required_log_field_absent
+    - output_outside_post_mvp_dir
+    - exposed_step_reconciliation_failure
+    - wording_implies_superiority_or_real_hil_or_completed_calibration
+  claim_boundary:
+    post_mvp: true
+    analysis_only: true
+    new_simulation_run: false
+    reads_existing_outputs_only: true
+    no_pi: true
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    ppo_retraining: false
+    maxrl_jetson_implementation: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    source_level_shield_behavior_changed: false
+    action_space_changed: false
+    completed_calibration_claim: false
+    new_superiority_claim: false
+    frozen_paper_claim: false

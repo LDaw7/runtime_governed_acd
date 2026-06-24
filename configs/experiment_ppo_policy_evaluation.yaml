@@ -1,0 +1,68 @@
+experiment:
+  name: ppo_policy_evaluation
+  output_dir: results/ppo_policy_evaluation/evaluation
+  seeds:
+    - 1001
+    - 1002
+    - 1003
+    - 1004
+    - 1005
+    - 1006
+    - 1007
+    - 1008
+    - 1009
+    - 1010
+    - 1011
+    - 1012
+    - 1013
+    - 1014
+    - 1015
+    - 1016
+    - 1017
+    - 1018
+    - 1019
+    - 1020
+    - 1021
+    - 1022
+    - 1023
+    - 1024
+    - 1025
+    - 1026
+    - 1027
+    - 1028
+    - 1029
+    - 1030
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - static_rules
+    - heuristic_defender
+    - risky_autonomous_stub
+    - ppo_agent
+  agent_configs:
+    ppo_agent:
+      checkpoint_path: results/ppo_policy_evaluation/training/ppo_model.zip
+      deterministic: true
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier1.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+      agents:
+        - static_rules
+        - heuristic_defender
+        - risky_autonomous_stub
+        - ppo_agent
+    - name: shield_v0_coarse_high_regret_budget
+      shield_enabled: true
+      shield_config: shield_v0_coarse_high_regret_budget.yaml
+      agents:
+        - ppo_agent
+    - name: candidate_shield_v1_v5a
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      agents:
+        - ppo_agent

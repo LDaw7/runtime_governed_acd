@@ -1,0 +1,3 @@
+[console_scripts]
+rgacd-analyse = rgacd.analysis.summarize:main
+rgacd-run = rgacd.experiments.runner:main

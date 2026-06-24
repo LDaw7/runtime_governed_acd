@@ -1,0 +1,17 @@
+experiment:
+  name: clean_baselines
+  output_dir: results/clean_baselines
+  seeds: [1, 2, 3]
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - no_defence
+    - static_rules
+    - heuristic_defender
+    - risky_autonomous_stub
+    - shielded_risky_autonomous_stub
+  environments:
+    - env_clean.yaml
+  shield_config: shield_default.yaml
+  shield_enabled: false
+

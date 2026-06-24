@@ -1,0 +1,26 @@
+hil_dry_run:
+  dry_run: true
+  allow_real_actuation: false
+  require_sudo: false
+  require_serial: false
+  require_gpio: false
+  require_network_control: false
+  allowed_targets:
+    - lab_service
+    - lab_namespace
+    - synthetic_source
+  output_dir: results/hil_dry_run/pi_local_script/
+  simulated_latency:
+    command_receive_ms: 5
+    would_execute_ms: 25
+    completion_ms: 60
+  platform:
+    allow_desktop_smoke: true
+    require_pi: false
+    allow_root: false
+  safety:
+    reject_public_targets: true
+    require_dry_run: true
+    require_local_target: true
+    reject_root_required: true
+    reject_command_templates: true

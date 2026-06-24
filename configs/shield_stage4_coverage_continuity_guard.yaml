@@ -1,0 +1,48 @@
+# Stage 4 coverage-continuity guard variant (post-MVP, opt-in).
+# Identical to shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml (the
+# candidate) plus the opt-in coverage-continuity guard. The guard redirects
+# too-passive proposals (NO_OP/INCREASE_MONITORING/RESTART_SERVICE) to a
+# rate-limit coverage refresh at attack-active exposed or lapse-imminent steps
+# while containment budget affords it. It changes no metric, simulator, reward,
+# or action-space behavior, and no existing variant enables it.
+shield:
+  enabled: true
+  enable_safe_mode_idempotence: true
+  enable_pending_safe_mode_awareness: true
+  enable_action_class_budgets: true
+  enable_coverage_continuity_guard: true
+  coverage_continuity_lapse_horizon: 1
+  high_regret_cooldown_steps: 4
+  high_regret_budget_per_episode: 3
+  action_class_budget_per_episode:
+    containment: 6
+    recovery: 2
+    fallback: 1
+    observation: 999
+  action_class_cooldown_steps:
+    containment: 1
+    recovery: 4
+    fallback: 6
+    observation: 0
+  rolling_window_size: 10
+  rolling_high_regret_limit: 2
+  anti_oscillation_window: 4
+  high_regret_evidence_threshold: 0.62
+  safe_mode_evidence_threshold: 0.82
+  safe_mode_health_threshold: 0.12
+  max_interventions_before_safe_mode: 6
+  witness:
+    enabled: true
+    witness_count: 4
+    quorum_threshold: 2
+    disagreement_probability: 0.05
+    latency_ms: 5
+  human:
+    enabled: false
+    mode: no_human
+    base_delay_steps: 1
+implemented_features:
+  variant: shield_stage4_coverage_continuity_guard
+  behaviour:
+    - Candidate (v1 action-class budgets + v5a pending SAFE_MODE awareness) baseline.
+    - Opt-in coverage-continuity guard redirecting passive proposals to a rate-limit refresh at exposed/lapse-imminent attack-active steps while containment budget affords it.

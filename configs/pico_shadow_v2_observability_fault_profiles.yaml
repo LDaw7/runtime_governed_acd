@@ -1,0 +1,32 @@
+# Pico shadow v2 observability — no-device fault-profile replay (stage I4).
+#
+# Synthetic non-all-SAFE witness outcomes (timeout, malformed, unsafe), NO serial
+# device. Validates that observability accounting handles faults AND that
+# noninterference still holds (zero drift) when witnesses misbehave. Consumed by
+# scripts/run_pico_shadow_v2_smoke.py.
+pico_shadow_v2_smoke:
+  name: pico_shadow_v2_observability_fault_profiles
+  description: No-device fault-profile replay (synthetic timeout/malformed/unsafe witnesses); noninterference must hold under non-all-SAFE outcomes.
+  device_execution: false
+  synthetic_votes: true
+  output_dir: results/pico_shadow_v2_observability_fault_profiles
+  environment:
+    name: clean_simulation
+    episode_length: 8
+    attack_start_step: 2
+  shield_variant: no_shield
+  seeds: [1, 2, 3]
+  max_steps: 8
+  query_command: QUERY
+  synthetic_vote_profile: fault_mixed
+  cells:
+    - {name: heuristic_fault_replay, agent: heuristic_defender, synthetic_vote_profile: fault_mixed}
+  pico_shadow_v2_witness_inventory:
+    dry_run: true
+    shadow_only: true
+    discovery_allowed: false
+    witnesses:
+      - {role: heartbeat, node_id: pico_heartbeat_01, port: /dev/serial/by-id/heartbeat}
+      - {role: service_health, node_id: pico_service_01, port: /dev/serial/by-id/service_health}
+      - {role: action_rate, node_id: pico_action_rate_01, port: /dev/serial/by-id/action_rate}
+      - {role: noisy_witness, node_id: pico_noisy_01, port: /dev/serial/by-id/noisy_witness}

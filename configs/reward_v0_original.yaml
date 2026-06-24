@@ -1,0 +1,15 @@
+reward:
+  name: reward_v0_original
+  availability_reward: 1.0
+  attack_impact_cost: 1.25
+  dwell_time_cost: 0.30
+  exposure_duration_cost: 0.0
+  false_isolation_cost: 0.80
+  unnecessary_high_regret_cost: 0.70
+  weak_evidence_high_regret_cost: 0.0
+  weak_evidence_threshold: 0.60
+  delayed_high_regret_effect_cost: 0.0
+  oscillation_cost: 0.30
+  unjustified_safe_mode_cost: 1.00
+  operator_burden_cost: 0.15
+  action_cost_scale: 1.00

@@ -1,0 +1,87 @@
+experiment:
+  name: post_mvp_stage4_adversary_variation
+  status: post_mvp_simulation_only_stage4_adversary_variation_matrix
+  output_dir: results/post_mvp_exposure_neutral_shield/stage4_adversary_variation_matrix
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  episodes_per_seed: 1
+  max_steps: 60
+  pico_shadow_witness_enabled: false
+  pico_shadow_witness_fault_profiles_enabled: false
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_adv_baseline.yaml
+    - env_adv_early_persistent.yaml
+    - env_adv_high_intensity.yaml
+    - env_adv_fast_escalate.yaml
+  stage4_adversary_variation:
+    plan_doc: docs/POST_MVP_STAGE4_ADVERSARY_VARIATION_DESIGN.md
+    profiles: 4
+    planned_episode_count: 240
+    note: >-
+      Second generality axis: fixed degraded_tier2 degradation + risky_autonomous_stub,
+      varying ONLY the open-loop attacker parameters across four profiles. Analyse via
+      scripts/analyse_post_mvp_stage4_generality.py --guard-variant stage4_coverage_continuity_guard_v2_decoupled
+      (each adversary-profile env is a cell). Adaptive/reactive adversaries are out of scope.
+  claim_boundary:
+    post_mvp: true
+    simulation_only_config: true
+    opt_in_coverage_continuity_guard_variant: true
+    no_pi: true
+    real_hil: false
+    ppo_retraining: false
+    quorum: false
+    pico_execution: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    action_space_changed: false
+    metric_changed: false
+    frozen_paper_claim: false
+    new_superiority_claim: false
+    adaptive_adversary: false
+    adversary_variation_claim_pending_review: true
+  shield_variants:
+    - name: candidate_low_low_tier_a_anchor
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false
+    - name: stage4_coverage_continuity_guard_v2_decoupled
+      shield_enabled: true
+      shield_config: shield_v1_action_class_budgets_v5a_pending_safe_mode.yaml
+      shield_overrides:
+        enable_witness_quorum: false
+        enable_human_escalation: false
+        enable_coverage_continuity_guard: true
+        coverage_continuity_lapse_horizon: 1
+        coverage_continuity_use_separate_refresh_budget: true
+        coverage_continuity_max_refreshes_per_episode: 3
+        action_class_budget_per_episode:
+          containment: 3
+          recovery: 1
+          fallback: 1
+          observation: 999
+        action_class_cooldown_steps:
+          containment: 0
+          recovery: 2
+          fallback: 3
+          observation: 0
+        witness:
+          enabled: false
+        human:
+          enabled: false

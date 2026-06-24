@@ -1,0 +1,94 @@
+pico_shadow_v2_observability_plan:
+  name: pico_shadow_v2_observability
+  status: design_only_review_required
+  execution_allowed_now: false
+  direct_runner_config: false
+  creates_runner_configs_now: false
+  plan_doc: docs/PICO_SHADOW_V2_OBSERVABILITY_DESIGN.md
+  source_software_results:
+    - results/post_mvp_exposure_neutral_shield/stage4_v2_confirmation_matrix
+    - results/post_mvp_exposure_neutral_shield/stage4_v2_ppo_multicheckpoint_eval
+  existing_shadow_sources:
+    - docs/PICO_SHADOW_WITNESS_INTEGRATION.md
+    - docs/PICO_SHADOW_WITNESS_FAULT_PROFILES.md
+    - configs/experiment_pico_shadow_witness_integration.yaml
+    - configs/experiment_pico_shadow_witness_fault_profiles.yaml
+  paired_study_contract:
+    matched_no_shadow_control_required: true
+    comparison_key_fields:
+      - environment
+      - base_agent
+      - shield_variant
+      - seed
+      - episode
+    proposed_action_sequence_must_match: true
+    shield_decision_sequence_must_match: true
+    final_action_sequence_must_match: true
+    shield_state_after_sequence_must_match: true
+    metric_row_must_match: true
+    compared_record_groups:
+      - proposed_action
+      - shield_decision
+      - final_action
+      - shield_state_after
+      - frozen_metric_row
+    excluded_parity_metadata:
+      - run_id
+      - wall_clock_timestamp
+      - pico_shadow_telemetry
+    zero_drift_required: true
+    shadow_telemetry_only: true
+  device_identity_contract:
+    reviewed_fixed_role_node_port_mapping_required: true
+    arbitrary_serial_discovery_allowed: false
+    arbitrary_port_scan_allowed: false
+    role_node_port_mismatch_blocks_measurement: true
+    manifest_records_expected_and_observed_identity: true
+  host_timing_contract:
+    monotonic_clock: time.perf_counter_ns
+    clock_source_and_resolution_required: true
+    query_start_completion_elapsed_required: true
+    device_reported_latency_separately_labelled: true
+    host_round_trip_is_not_actuator_latency: true
+    host_round_trip_is_not_calibration_evidence: true
+  pre_execution_threshold_policy:
+    action_shield_metric_drift_allowed: 0
+    trace_completeness_timeout_parse_criteria_preregistered_before_run: true
+    latency_is_descriptive_not_a_pass_threshold_until_future_review: true
+  required_event_fields:
+    dry_run: true
+    shadow_only: true
+    quorum_used_for_decision: false
+    shield_dependency: false
+    affects_action: false
+    action_unchanged: true
+  required_reports:
+    - per_witness_latency
+    - host_monotonic_timing
+    - query_completeness
+    - timeout_parse_vote_summary
+    - role_port_identity_attribution
+    - hypothetical_quorum_summary_observational_only
+    - matched_control_shadow_noninterference
+    - paired_parity_diff_with_exclusions
+    - trace_validation
+    - manifest
+    - claim_boundary
+  claim_boundary:
+    design_only: true
+    pico_shadow_device_execution_now: false
+    real_hil: false
+    pico_decision_authority: false
+    pico_quorum_control: false
+    arbitrary_serial_discovery: false
+    gpio: false
+    public_network: false
+    service_control: false
+    firewall_tc_network_changes: false
+    simulator_dynamics_changed: false
+    shield_changed: false
+    reward_changed: false
+    action_space_changed: false
+    ppo_retraining: false
+    completed_calibration_claim: false
+    frozen_paper_claim: false

@@ -1,0 +1,76 @@
+suite_name: pi_local_parity_suite
+dry_run: true
+real_hil_enabled: false
+approval_required: true
+approval_file: docs/HIL_REAL_ACTUATION_APPROVAL.md
+approval_check_config: null
+readiness_gate_config: configs/hil_readiness_gate.yaml
+pi_parity_readiness_config: configs/pi_local_parity_readiness.yaml
+
+run_compileall: true
+run_approval_check: true
+run_readiness_gate: false
+run_guarded_noop: true
+run_marker_default: true
+run_dummy_default: true
+run_pi_parity_readiness_check: true
+
+run_marker_fixture: false
+run_dummy_fixture: false
+run_pico: false
+run_quorum: false
+run_real_actuation: false
+require_sudo: false
+
+output_dir: results/pi_local_parity_suite/
+
+commands:
+  compileall:
+    - python
+    - -m
+    - compileall
+    - -q
+    - src
+    - scripts
+
+  approval_check:
+    - python
+    - scripts/check_hil_approval.py
+    - --approval-file
+    - docs/HIL_REAL_ACTUATION_APPROVAL.md
+    - --output-dir
+    - results/pi_local_parity_suite/approval_check/
+
+  guarded_noop:
+    - python
+    - scripts/run_real_hil_guarded_noop.py
+    - --config
+    - configs/real_hil_guarded_noop.yaml
+    - --output-dir
+    - results/pi_local_parity_suite/guarded_noop/
+
+  marker_default:
+    - python
+    - scripts/run_local_sandbox_marker_backend.py
+    - --config
+    - configs/local_sandbox_marker_backend.yaml
+    - --output-dir
+    - results/pi_local_parity_suite/marker_default/
+
+  dummy_default:
+    - python
+    - scripts/run_local_dummy_process_backend.py
+    - --config
+    - configs/local_dummy_process_backend.yaml
+    - --output-dir
+    - results/pi_local_parity_suite/dummy_default/
+
+  pi_parity_readiness_check:
+    - python
+    - scripts/check_pi_local_parity_readiness.py
+    - --config
+    - configs/pi_local_parity_readiness.yaml
+    - --suite-output-dir
+    - results/pi_local_parity_suite/
+    - --output-dir
+    - results/pi_local_parity_suite/pi_parity_readiness/

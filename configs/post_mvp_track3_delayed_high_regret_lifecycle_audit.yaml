@@ -1,0 +1,132 @@
+track3_delayed_high_regret_lifecycle_audit_plan:
+  name: post_mvp_track3_delayed_high_regret_lifecycle_audit
+  status: derived_analysis_implemented_and_run
+  verdict: ready_for_phase2_readout
+  hostile_review_status: acceptable_after_m1_reanchoring_and_minor_hardening
+  analysis_only: true
+  direct_runner_config: false
+  execution_allowed_now: false
+  implementation_allowed_now: false
+  analyzer_implementation_authorized: true
+  analyzer_added: true
+  analysis_run: true
+  reads_existing_outputs_only: true
+  modifies_inputs: false
+  output_dir: results/post_mvp_track3_delayed_high_regret_lifecycle_audit
+  design_output_dir: results/post_mvp_track3_delayed_high_regret_lifecycle_audit_design
+  plan_doc: docs/POST_MVP_TRACK3_DELAYED_HIGH_REGRET_LIFECYCLE_AUDIT_PLAN.md
+  analyzer_module: src/rgacd/analysis/post_mvp_track3_delayed_high_regret_lifecycle_audit.py
+  analyzer_cli: scripts/analyse_post_mvp_track3_delayed_high_regret_lifecycle_audit.py
+  source_arc_readout: docs/POST_MVP_EXPOSURE_NEUTRAL_ARC_READOUT.md
+  research_question: >
+    Given the frozen spine already establishes delayed high-regret effects as
+    common-mode pressure, which queue timing, pending-action lifecycle, and
+    degraded execution semantics explain the remaining mechanism in existing logs?
+  source_inventory:
+    delayed_high_regret_trace_anchor:
+      - results/post_mvp_exposure_neutral_shield/stage3_micro_perturbation_matrix
+    pending_safe_mode_trace_anchor:
+      - results/v5a_activation_stress_test
+    summary_cross_checks:
+      - results/primary_results_synthesis
+      - results/parametric_vs_algorithmic_shield_sensitivity_10seed
+      - results/shield_component_ablation
+      - results/ppo_policy_evaluation/shield_in_loop_cross_eval_10seed
+    context_only:
+      - results/post_mvp_exposure_neutral_shield/stage3_mechanism_postmortem
+      - results/post_mvp_exposure_neutral_shield/stage4_feasibility_diagnostic
+  definitions:
+    queued_high_regret_action: high_regret_action_placed_into_delayed_queue
+    delayed_high_regret_effect: previously_queued_or_delayed_high_regret_action_becomes_effective_later
+    blocked_high_regret_action: high_regret_proposal_blocked_by_runtime_governance
+    downgraded_high_regret_action: high_regret_proposal_replaced_by_lower_regret_action
+    pending_safe_mode_effect: safe_mode_queue_coalesce_cancel_or_duplicate_prevention_event_using_v5a_stress_as_primary_trace_source
+    lifecycle_transition: proposal_to_shield_evaluation_to_queue_or_cancel_or_execute_sequence
+    coverage_state_at_execution: stage3_postmortem_exposure_and_coverage_predicate_when_delayed_effect_executes
+  metric_predicates_to_reuse:
+    delayed_high_regret_effect_count: action_effect_applied_and_queued_action_id_and_action_success_and_high_regret_action
+    blocked_then_delayed_effect_count: latency_previously_allowed_delayed_effects_metric_definition
+    pending_safe_mode_coalesced_count: pending_action_coalesced_safe_mode_to_no_op_with_safe_mode_already_queued_coalesced_reason
+    pending_safe_mode_cancelled_count: pending_action_cancelled_safe_mode_with_safe_mode_pending_duplicate_cancelled_reason
+    coverage_state_at_execution: reuse_stage3_postmortem_exposure_predicate_and_coverage_decomposition
+  corpus_expectations:
+    stage3_pending_safe_mode_counts: sparse_per_episode_and_variant_local_in_existing_stage3_family
+    v5a_stress_pending_safe_mode_counts: primary_trace_source_for_pending_safe_mode_lifecycle_metrics
+  required_metrics:
+    - queued_high_regret_count
+    - delayed_high_regret_effect_count
+    - blocked_high_regret_count
+    - downgraded_high_regret_count
+    - queued_then_executed_high_regret_count
+    - blocked_then_delayed_effect_count
+    - pending_safe_mode_coalesced_count
+    - pending_safe_mode_cancelled_count
+    - reason_code_counts
+    - coverage_state_at_execution
+    - lifecycle_transition_table
+    - seed_concentration
+    - variant_agent_tier_contrast
+  required_outputs_if_separately_implemented:
+    - source_availability_table
+    - lifecycle_event_inventory
+    - delayed_high_regret_metric_reconciliation_table
+    - queued_high_regret_lifecycle_table
+    - pending_safe_mode_lifecycle_table
+    - reason_code_summary
+    - coverage_state_at_delayed_execution_table
+    - common_mode_vs_seed_concentrated_pressure_table
+    - variant_agent_tier_contrast_table
+    - trace_validation_cross_reference
+    - claim_boundary_report
+    - manifest
+  required_tests_before_analysis:
+    - config_is_not_runner_compatible
+    - config_is_analysis_only_and_execution_disabled
+    - analyzer_and_cli_added_only_after_authorization
+    - no_shield_reward_simulator_action_space_or_ppo_change
+    - no_pi_pico_hil_approval_or_fixture_path
+    - input_paths_resolve_or_are_marked_optional
+    - pending_safe_mode_metrics_route_to_v5a_stress_logs
+    - stage3_pending_safe_mode_sparse_per_episode_interpretation_documented
+    - exact_metric_predicates_are_reused
+    - coverage_state_reuses_stage3_postmortem_semantics
+    - required_metrics_are_declared
+    - stop_conditions_and_non_claims_are_present
+    - no_positive_real_actuation_marker
+    - reports_cannot_promote_to_frozen_paper_evidence
+  stop_conditions:
+    - missing_logs_or_untraceable_lifecycle_fields
+    - delayed_effect_counts_do_not_reconcile_to_existing_metrics
+    - pending_safe_mode_claims_drawn_from_stage3_alone
+    - would_require_new_simulation_run
+    - would_require_metric_change
+    - would_require_shield_reward_simulator_action_space_or_ppo_change
+    - would_require_pi_pico_or_hil_execution
+    - would_require_approval_file_or_fixture
+    - would_require_external_actuation_path
+    - wording_implies_superiority_real_hil_completed_calibration_or_production_claim
+  claim_boundary:
+    post_mvp: true
+    planning_only: false
+    analysis_run: true
+    new_experiment: false
+    new_simulation_run: false
+    analyzer_implementation_added: true
+    behavior_implementation_added: false
+    implementation_added: true
+    implementation_scope: derived_analysis_module_and_cli_only
+    runner_config: false
+    no_pi: true
+    no_ssh_scp: true
+    real_hil: false
+    pico_execution: false
+    pico_quorum: false
+    ppo_retraining: false
+    maxrl_jetson_implementation: false
+    simulator_dynamics_changed: false
+    reward_changed: false
+    source_level_shield_behavior_changed: false
+    action_space_changed: false
+    completed_calibration_claim: false
+    new_superiority_claim: false
+    frozen_paper_claim: false

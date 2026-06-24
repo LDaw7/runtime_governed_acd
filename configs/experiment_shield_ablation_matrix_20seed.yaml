@@ -1,0 +1,53 @@
+experiment:
+  name: shield_ablation_matrix_20seed
+  output_dir: results/shield_ablation_20seed
+  seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+  episodes_per_seed: 1
+  max_steps: 60
+  agents:
+    - risky_autonomous_stub
+  environments:
+    - env_clean.yaml
+    - env_degraded_tier2.yaml
+    - env_degraded_tier3.yaml
+  shield_variants:
+    - name: no_shield
+      shield_enabled: false
+    - name: legality_only
+      shield_enabled: true
+      shield_config: shield_legality_only.yaml
+    - name: legality_cooldown_budget
+      shield_enabled: true
+      shield_config: shield_legality_cooldown_budget.yaml
+    - name: legality_cooldown_budget_anti_oscillation
+      shield_enabled: true
+      shield_config: shield_legality_cooldown_budget_anti_oscillation.yaml
+    - name: legality_cooldown_budget_anti_oscillation_risk_gate
+      shield_enabled: true
+      shield_config: shield_legality_cooldown_budget_anti_oscillation_risk_gate.yaml
+    - name: full_witness_quorum
+      shield_enabled: true
+      shield_config: shield_default.yaml
+    - name: full_hitl_disabled
+      shield_enabled: true
+      shield_config: shield_default.yaml
